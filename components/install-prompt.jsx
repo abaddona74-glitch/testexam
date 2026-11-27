@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Download, X, Smartphone } from "lucide-react";
+import { LiquidGlass } from "@/components/liquid-glass";
 
 export function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -75,7 +76,15 @@ export function InstallPrompt() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-50 animate-in slide-in-from-bottom duration-500">
+    <LiquidGlass
+      mode="standard"
+      displacementScale={44}
+      blurPx={14}
+      saturation={165}
+      tintClassName="bg-white/65 dark:bg-gray-900/70"
+      className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 p-4 rounded-2xl shadow-2xl border border-white/40 dark:border-white/15 z-50 animate-in slide-in-from-bottom duration-500"
+      contentClassName="relative z-10"
+    >
       <div className="flex justify-between items-start mb-3">
         <div className="flex gap-3">
           <div className="h-10 w-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center shrink-0">
@@ -131,6 +140,6 @@ export function InstallPrompt() {
           iOS da o‘rnatish uchun "Share" tugmasini bosib, "Add to Home Screen" ni tanlang.
         </p>
       )}
-    </div>
+    </LiquidGlass>
   );
 }

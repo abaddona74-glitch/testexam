@@ -20,6 +20,7 @@ import { isAutoDetected, getStoredDeviceTier } from '@/lib/device-tier';
 import JsonImageUploader from '@/components/JsonImageUploader';
 import TestCreator from '@/components/TestCreator';
 import LoadingScreen, { getStoredLoadingAnimation, setStoredLoadingAnimation, LOADING_ANIMATIONS } from '@/components/loading-screen';
+import { LiquidGlass } from '@/components/liquid-glass';
 const LazyLiquidGlassClock = dynamic(
     () => import('@/components/liquid-clock').then((m) => m.LiquidGlassClock),
     { ssr: false, loading: () => null }
@@ -4058,9 +4059,16 @@ export default function Home() {
 
     return (
         <main className={clsx(
-            "min-h-screen bg-emerald-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
+            "relative isolate min-h-screen bg-emerald-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
             isLowPerformance ? "perf-low" : isMediumPerformance ? "perf-medium" : "perf-high"
         )}>
+            {!isLowPerformance && (
+                <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+                    <div className="absolute -top-32 -left-24 w-[32rem] h-[32rem] rounded-full bg-emerald-300/25 dark:bg-emerald-500/10 blur-3xl" />
+                    <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-300/20 dark:bg-blue-600/10 blur-3xl" />
+                    <div className="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-indigo-300/20 dark:bg-purple-600/10 blur-3xl" />
+                </div>
+            )}
             <style jsx global>{`
                 .perf-low .animate-blob,
                 .perf-low .animate-pulse,
@@ -4076,9 +4084,12 @@ export default function Home() {
 
                 .perf-low .backdrop-blur-xl,
                 .perf-low .backdrop-blur-md,
-                .perf-low .backdrop-blur-sm {
+                .perf-low .backdrop-blur-sm,
+                .perf-low .liquid-glass-root,
+                .perf-low .liquid-glass-specular {
                     backdrop-filter: none !important;
                     -webkit-backdrop-filter: none !important;
+                    filter: none !important;
                 }
 
                 .perf-medium .animate-blob {
@@ -4104,28 +4115,34 @@ export default function Home() {
                 }
             `}</style>
             <div className="max-w-7xl mx-auto">
-                <header ref={headerRef} className={clsx(
-                    "relative mb-8 rounded-2xl sticky top-4 z-40 transition-all duration-300 ease-in-out",
-                    headerExpanded
-                        ? clsx(
-                            "p-6 border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]",
-                            isLowPerformance ? "bg-white/90 dark:bg-gray-900/90" : "backdrop-blur-xl"
-                        )
-                        : "p-0 py-2 border-transparent shadow-none bg-transparent"
-                )}>
-                    {/* Liquid Background Effect */}
-                    {headerExpanded && (
-                        <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden rounded-2xl">
-                            <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60 transition-colors"></div>
-                            {!isLowPerformance && (
-                                <>
-                                    <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl animate-blob"></div>
-                                    <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
-                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
-                                </>
-                            )}
-                        </div>
+                <LiquidGlass
+                    as="header"
+                    ref={headerRef}
+                    enabled={headerExpanded}
+                    disabled={isLowPerformance}
+                    interactive={!isMediumPerformance}
+                    mode="shader"
+                    displacementScale={48}
+                    blurPx={12}
+                    saturation={170}
+                    aberrationIntensity={2}
+                    tintClassName="bg-white/55 dark:bg-gray-900/60"
+                    className={clsx(
+                        "mb-8 rounded-2xl sticky top-4 z-40 transition-all duration-300 ease-in-out",
+                        headerExpanded
+                            ? "p-6 border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]"
+                            : "p-0 py-2 border-transparent shadow-none bg-transparent"
                     )}
+                    backdropContent={
+                        !isLowPerformance ? (
+                            <>
+                                <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl animate-blob" />
+                                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-blob animation-delay-4000" />
+                            </>
+                        ) : null
+                    }
+                >
 
                     <div className="relative z-10">
                     <div
@@ -4330,7 +4347,7 @@ export default function Home() {
                     >
                         {headerExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
-                </header>
+                </LiquidGlass>
 
                 {showSettings && (
                     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-sm p-4 pt-12 overflow-y-auto" onClick={() => setShowSettings(false)}>
@@ -5879,14 +5896,25 @@ export default function Home() {
                             </section>
 
                             {/* Leaderboard Section */}
-                            <section className="relative rounded-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] backdrop-blur-xl p-6 transition-all duration-300">
-                                {/* Liquid Background */}
-                                <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden rounded-2xl">
-                                    <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60 transition-colors"></div>
-                                    {/* Golden/Yellow blobs for Leaderboard Trophy Theme */}
-                                    <div className="absolute -top-32 -right-32 w-80 h-80 bg-yellow-400/10 rounded-full blur-3xl animate-blob"></div>
-                                    <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
-                                </div>
+                            <LiquidGlass
+                                as="section"
+                                disabled={isLowPerformance}
+                                interactive={!isMediumPerformance}
+                                mode="standard"
+                                displacementScale={40}
+                                blurPx={14}
+                                saturation={160}
+                                tintClassName="bg-white/45 dark:bg-gray-900/55"
+                                className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6 transition-all duration-300"
+                                backdropContent={
+                                    !isLowPerformance ? (
+                                        <>
+                                            <div className="absolute -top-32 -right-32 w-80 h-80 bg-yellow-400/15 rounded-full blur-3xl animate-blob" />
+                                            <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-orange-500/15 rounded-full blur-3xl animate-blob animation-delay-4000" />
+                                        </>
+                                    ) : null
+                                }
+                            >
 
                                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
                                     <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
@@ -6113,7 +6141,7 @@ export default function Home() {
                                         </div>
                                     </div>
                                 )}
-                            </section>
+                            </LiquidGlass>
                         </div>
 
                         {/* Sidebar - Online Users & Schedule */}
@@ -6133,13 +6161,24 @@ export default function Home() {
                         <div className={clsx("transition-all duration-500 ease-in-out shrink-0 lg:self-stretch", sidebarExpanded ? "w-full lg:w-80 opacity-100" : "w-0 opacity-0 lg:hidden")}>
                             <div className="sidebar-scroll-shell space-y-6 lg:w-80 pr-1 custom-scrollbar lg:sticky lg:overflow-y-auto" style={{ '--sidebar-top': `${sidebarTop}px` }}>
                                 {/* Active Users Widget */}
-                                <div className="relative overflow-hidden rounded-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] backdrop-blur-xl p-6">
-                                    {/* Liquid Background */}
-                                    <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden">
-                                        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60 transition-colors"></div>
-                                        <div className="absolute -top-10 -left-10 w-40 h-40 bg-green-500/20 rounded-full blur-xl animate-blob"></div>
-                                        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-xl animate-blob animation-delay-2000"></div>
-                                    </div>
+                                <LiquidGlass
+                                    disabled={isLowPerformance}
+                                    interactive={!isMediumPerformance}
+                                    mode="standard"
+                                    displacementScale={40}
+                                    blurPx={14}
+                                    saturation={160}
+                                    tintClassName="bg-white/45 dark:bg-gray-900/55"
+                                    className="overflow-hidden rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6"
+                                    backdropContent={
+                                        !isLowPerformance ? (
+                                            <>
+                                                <div className="absolute -top-10 -left-10 w-40 h-40 bg-green-500/20 rounded-full blur-xl animate-blob" />
+                                                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-xl animate-blob animation-delay-2000" />
+                                            </>
+                                        ) : null
+                                    }
+                                >
 
                                     <div className="relative z-10 flex items-center gap-2 mb-4">
                                         <div className="relative">
@@ -6261,7 +6300,7 @@ export default function Home() {
                                             Shows users currently active in a test
                                         </p>
                                     </div>
-                                </div>
+                                </LiquidGlass>
 
                                 {/* Exam Schedule Widget - Hidden */}
                                 {false && (
@@ -6395,13 +6434,25 @@ export default function Home() {
                                 )}
 
                                 {/* Live Chat Widget */}
-                                <div data-chat-container className="relative rounded-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] backdrop-blur-xl">
-                                    {/* Liquid Background */}
-                                    <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden rounded-2xl">
-                                        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60 transition-colors"></div>
-                                        <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-xl animate-blob"></div>
-                                        <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-xl animate-blob animation-delay-2000"></div>
-                                    </div>
+                                <LiquidGlass
+                                    data-chat-container
+                                    disabled={isLowPerformance}
+                                    interactive={!isMediumPerformance}
+                                    mode="standard"
+                                    displacementScale={40}
+                                    blurPx={14}
+                                    saturation={160}
+                                    tintClassName="bg-white/45 dark:bg-gray-900/55"
+                                    className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]"
+                                    backdropContent={
+                                        !isLowPerformance ? (
+                                            <>
+                                                <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/15 rounded-full blur-xl animate-blob" />
+                                                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/15 rounded-full blur-xl animate-blob animation-delay-2000" />
+                                            </>
+                                        ) : null
+                                    }
+                                >
 
                                     <div className="relative z-10 p-4 border-b border-gray-100 dark:border-gray-800/50">
                                         <div className="flex items-center justify-between">
@@ -6524,7 +6575,7 @@ export default function Home() {
                                             )}
                                         </div>
                                     </div>
-                                </div>
+                                </LiquidGlass>
                             </div>
                         </div>
                     </div>
@@ -7681,10 +7732,10 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
 
     return (
         <div className={clsx(
-            "p-6 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between group relative self-start",
+            "p-6 rounded-xl shadow-[0_8px_24px_0_rgba(31,38,135,0.08)] hover:shadow-[0_12px_32px_0_rgba(31,38,135,0.14)] transition-all flex flex-col justify-between group relative self-start ring-1 ring-inset ring-white/50 dark:ring-white/10",
             isHiddenTest
                 ? "bg-gray-900/10 dark:bg-gray-900/40 backdrop-blur-xl hidden-card-border"
-                : "bg-white/70 dark:bg-gray-900/40 backdrop-blur-xl border border-white/20 dark:border-white/10"
+                : "bg-white/60 dark:bg-gray-900/45 backdrop-blur-xl border border-white/40 dark:border-white/15"
         )}>
             {/* Original Star Badge */}
             {isOriginal && (
