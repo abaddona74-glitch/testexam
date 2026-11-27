@@ -295,6 +295,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
     saturation = 165,
     aberrationIntensity = 2,
     mode = 'standard',
+    useDisplacement = true,
     interactive = true,
     elasticity = 0,
     enabled = true,
@@ -337,7 +338,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
 
   // Detect Chromium engines after hydration so SSR and first render always match
   useEffect(() => {
-    if (disabled || typeof navigator === 'undefined') {
+    if (disabled || !useDisplacement || typeof navigator === 'undefined') {
       setSupportsDisplacement(false);
       return;
     }
@@ -351,11 +352,11 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         ua.includes('opr/')) &&
         !isFirefox);
     setSupportsDisplacement(isChromium);
-  }, [disabled]);
+  }, [disabled, useDisplacement]);
 
   // Generate rounded-rect SDF displacement map when mode === 'shader'
   useEffect(() => {
-    if (disabled || !supportsDisplacement || mode !== 'shader') return;
+    if (disabled || !useDisplacement || !supportsDisplacement || mode !== 'shader') return;
     const el = internalRef.current;
     if (!el) return;
 
@@ -473,8 +474,9 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
     className
   );
   const showGlass = enabled && !disabled;
+  const activeDisplacement = showGlass && useDisplacement && supportsDisplacement;
   const computedBackdropFilter = showGlass
-    ? supportsDisplacement
+    ? activeDisplacement
       ? `blur(${blurPx}px) saturate(${saturation}%) url(#${filterId})`
       : `blur(${blurPx}px) saturate(${saturation}%)`
     : undefined;
@@ -519,7 +521,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
           {/* Optional internal animated blobs positioned behind the tint & specular rim */}
           {backdropContent}
 
-          {showGlass && supportsDisplacement && (
+          {activeDisplacement && (
             <GlassFilter
               id={filterId}
               displacementScale={displacementScale}

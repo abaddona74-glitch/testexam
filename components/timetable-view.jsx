@@ -108,14 +108,14 @@ export function TimetableView({ timetable }) {
 
   if (!timetable || timetable.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center p-10 text-muted-foreground bg-card rounded-xl border">
+        <div className="flex flex-col items-center justify-center p-10 text-muted-foreground lg-panel rounded-2xl">
             <p>No timetable data available for SE-22.</p>
         </div>
       );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border shadow-sm bg-background">
+    <div className="overflow-x-auto rounded-2xl lg-panel">
         <table className="w-full text-sm border-collapse min-w-[800px]">
             <thead className="text-xs uppercase bg-muted/30 text-muted-foreground">
                 <tr>
