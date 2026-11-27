@@ -296,16 +296,11 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
     aberrationIntensity = 2,
     mode = 'standard',
     useDisplacement = true,
-    interactive = true,
-    elasticity = 0,
+    interactive: _interactive = false,
+    elasticity: _elasticity = 0,
     enabled = true,
     disabled = false,
     style,
-    onMouseEnter,
-    onMouseLeave,
-    onMouseMove,
-    onMouseDown,
-    onMouseUp,
     ...rest
   },
   forwardedRef
@@ -331,10 +326,6 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
 
   const [supportsDisplacement, setSupportsDisplacement] = useState(false);
   const [shaderMapUrl, setShaderMapUrl] = useState('');
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPressed, setIsPressed] = useState(false);
-  const rafRef = useRef(0);
 
   // Detect Chromium engines after hydration so SSR and first render always match
   useEffect(() => {
@@ -383,92 +374,8 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
     };
   }, [disabled, supportsDisplacement, mode]);
 
-  useEffect(() => {
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
-
-  const handleMouseMove = useCallback(
-    (e) => {
-      onMouseMove?.(e);
-      if (disabled || !interactive || !internalRef.current) return;
-      const clientX = e.clientX;
-      const clientY = e.clientY;
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        const el = internalRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        setMouseOffset({
-          x: Math.max(-50, Math.min(50, ((clientX - centerX) / rect.width) * 100)),
-          y: Math.max(-50, Math.min(50, ((clientY - centerY) / rect.height) * 100)),
-        });
-      });
-    },
-    [disabled, interactive, onMouseMove]
-  );
-
-  const handleMouseEnter = useCallback(
-    (e) => {
-      onMouseEnter?.(e);
-      if (!disabled && interactive) setIsHovered(true);
-    },
-    [disabled, interactive, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e) => {
-      onMouseLeave?.(e);
-      if (!disabled && interactive) {
-        setIsHovered(false);
-        setIsPressed(false);
-        setMouseOffset({ x: 0, y: 0 });
-      }
-    },
-    [disabled, interactive, onMouseLeave]
-  );
-
-  const handleMouseDown = useCallback(
-    (e) => {
-      onMouseDown?.(e);
-      if (!disabled && interactive) setIsPressed(true);
-    },
-    [disabled, interactive, onMouseDown]
-  );
-
-  const handleMouseUp = useCallback(
-    (e) => {
-      onMouseUp?.(e);
-      if (!disabled && interactive) setIsPressed(false);
-    },
-    [disabled, interactive, onMouseUp]
-  );
-
-  const elasticTransform =
-    !disabled && elasticity > 0 && isHovered
-      ? `translate3d(${(mouseOffset.x * elasticity * 0.14).toFixed(2)}px, ${(
-          mouseOffset.y *
-          elasticity *
-          0.14
-        ).toFixed(2)}px, 0) scale(${isPressed ? 0.985 : 1.008})`
-      : undefined;
-
-  const specularAngle = 135 + mouseOffset.x * 1.2;
-  const stop1 = Math.max(10, 33 + mouseOffset.y * 0.3);
-  const stop2 = Math.min(90, 66 + mouseOffset.y * 0.4);
-  const absX = Math.abs(mouseOffset.x);
-
-  const rimMaskStyle = {
-    padding: '1.5px',
-    WebkitMask:
-      'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
-    WebkitMaskComposite: 'xor',
-    maskComposite: 'exclude',
-    boxShadow:
-      '0 0 0 0.5px rgba(255, 255, 255, 0.45) inset, 0 1px 3px rgba(255, 255, 255, 0.25) inset',
-  };
+  const specularRimShadow =
+    'inset 0 1px 0 0 rgba(255, 255, 255, 0.36), inset 1px 0 0 0 rgba(255, 255, 255, 0.18), inset -1px 0 0 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 0 rgba(255, 255, 255, 0.1), inset 0 1px 4px -1px rgba(255, 255, 255, 0.12)';
 
   const hasPositionClass = /\b(static|fixed|absolute|relative|sticky)\b/.test(
     className
@@ -497,19 +404,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
               WebkitBackdropFilter: computedBackdropFilter,
             }
           : null),
-        ...(elasticTransform
-          ? {
-              transform: style?.transform
-                ? `${style.transform} ${elasticTransform}`
-                : elasticTransform,
-            }
-          : null),
       }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
       {...rest}
     >
       {/* Clipped glass optical shell — keeps outer overflow unconstrained for tooltips/handles */}
@@ -531,53 +426,34 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
             />
           )}
 
+          {/* Adaptive frosted density layer when transparency is dialed down below 50% */}
+          {!disabled && (
+            <span
+              className="liquid-glass-frost pointer-events-none absolute inset-0 rounded-[inherit] bg-white dark:bg-slate-900"
+              style={{ opacity: 'var(--lg-frost-fill, 0)' }}
+            />
+          )}
+
           {/* Translucent glass surface tint (or opaque fallback when disabled) */}
           <span
             className={clsx(
               'liquid-glass-tint absolute inset-0 rounded-[inherit] transition-colors duration-300',
               disabled ? disabledClassName : tintClassName
             )}
+            style={disabled ? undefined : { opacity: 'var(--lg-tint-opacity, 1)' }}
           />
 
-          {/* Specular glass rim (screen + overlay dual layers from liquid-glass-react) */}
+          {/* Smooth anti-aliased specular glass rim (no hover glare or corner staircasing) */}
           {showGlass && (
-            <>
-              <span
-                className="liquid-glass-specular pointer-events-none absolute inset-0 rounded-[inherit] opacity-35 dark:opacity-25"
-                style={{
-                  ...rimMaskStyle,
-                  mixBlendMode: 'screen',
-                  background: `linear-gradient(${specularAngle}deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, ${
-                    0.16 + absX * 0.008
-                  }) ${stop1}%, rgba(255, 255, 255, ${
-                    0.48 + absX * 0.012
-                  }) ${stop2}%, rgba(255, 255, 255, 0) 100%)`,
-                }}
-              />
-              <span
-                className="liquid-glass-specular pointer-events-none absolute inset-0 rounded-[inherit]"
-                style={{
-                  ...rimMaskStyle,
-                  mixBlendMode: 'overlay',
-                  background: `linear-gradient(${specularAngle}deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, ${
-                    0.32 + absX * 0.008
-                  }) ${stop1}%, rgba(255, 255, 255, ${
-                    0.65 + absX * 0.012
-                  }) ${stop2}%, rgba(255, 255, 255, 0) 100%)`,
-                }}
-              />
-              {interactive && (
-                <span
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
-                  style={{
-                    opacity: isPressed ? 0.55 : isHovered ? 0.35 : 0,
-                    mixBlendMode: 'overlay',
-                    backgroundImage:
-                      'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%)',
-                  }}
-                />
-              )}
-            </>
+            <span
+              className="liquid-glass-specular pointer-events-none absolute inset-0 rounded-[inherit]"
+              style={{
+                opacity: 'var(--lg-rim-opacity, 1)',
+                boxShadow: specularRimShadow,
+                background:
+                  'linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(255, 255, 255, 0) 55%)',
+              }}
+            />
           )}
         </div>
       )}

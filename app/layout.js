@@ -66,6 +66,7 @@ export const viewport = {
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { InstallPrompt } from "@/components/install-prompt";
+import { GlassSync } from "@/components/glass-sync";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ScrollActivity } from "@/components/scroll-activity";
 import '@/lib/device-tier'; // Auto-detect device performance tier
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <ScrollActivity />
+          <GlassSync />
           <ExtensionGuard>{children}</ExtensionGuard>
           <InstallPrompt />
           <SpeedInsights />

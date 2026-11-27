@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { createSafeAudio } from '@/lib/safe-audio';
 import clsx from 'clsx';
 
 // ─── Loading Animation Registry ─────────────────────────────
@@ -84,46 +85,26 @@ function ShipLoading() {
   const [needsTap, setNeedsTap] = useState(false);
   const audioRef = useRef(null);
 
-  // Start audio on mount, handle autoplay policy
+  // Start audio on mount via Web Audio / JSON endpoint to avoid IDM interception
   useEffect(() => {
     let unmounted = false;
-    const audio = audioRef.current;
-    if (!audio) return;
 
-    let blobUrl = null;
-
-    // Fetch as blob → ObjectURL (reliable + avoids IDM hijacking)
-    fetch('/ocean-waves.ogg')
-      .then(res => {
-        if (!res.ok || unmounted) throw new Error('HTTP ' + res.status);
-        return res.blob();
-      })
-      .then(blob => {
-        if (unmounted) { URL.revokeObjectURL(URL.createObjectURL(blob)); return; }
-        blobUrl = URL.createObjectURL(blob);
-        audio.src = blobUrl;
+    createSafeAudio('ocean')
+      .then(audio => {
+        if (!audio || unmounted) {
+          audio?.pause?.();
+          return;
+        }
+        audioRef.current = audio;
         audio.volume = 0.35;
         audio.muted = false;
         audio.loop = true;
-        return audio.play();
+        return audio.play().catch(() => {
+          if (!unmounted) setNeedsTap(true);
+        });
       })
       .catch(() => {
-        if (unmounted) return;
-        if (!blobUrl) {
-          // Fetch failed — fallback to direct URL
-          try {
-            audio.src = '/ocean-waves.ogg';
-            audio.volume = 0.35;
-            audio.muted = false;
-            audio.loop = true;
-            audio.play().catch(() => { if (!unmounted) setNeedsTap(true); });
-          } catch {
-            if (!unmounted) setNeedsTap(true);
-          }
-        } else {
-          // Blob loaded OK but play() was rejected (autoplay policy)
-          if (!unmounted) setNeedsTap(true);
-        }
+        if (!unmounted) setNeedsTap(true);
       });
 
     const interval = setInterval(() => {
@@ -133,12 +114,13 @@ function ShipLoading() {
     return () => {
       clearInterval(interval);
       unmounted = true;
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl);
+      const audio = audioRef.current;
+      if (audio) {
+        try {
+          audio.pause();
+        } catch { }
+        audioRef.current = null;
       }
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
     };
   }, []);
 
@@ -213,12 +195,6 @@ function ShipLoading() {
         .sketch-stroke { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
         .sketch-fill { fill: transparent; }
       `}</style>
-
-      {/* Wave sound audio — src set in useEffect to avoid Strict Mode double-set conflicts */}
-      <audio
-        ref={audioRef}
-        preload="auto"
-      />
 
       {/* Tap-to-play fallback (if browser blocks autoplay) */}
       {needsTap && (

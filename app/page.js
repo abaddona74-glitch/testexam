@@ -21,6 +21,14 @@ import JsonImageUploader from '@/components/JsonImageUploader';
 import TestCreator from '@/components/TestCreator';
 import LoadingScreen, { getStoredLoadingAnimation, setStoredLoadingAnimation, LOADING_ANIMATIONS } from '@/components/loading-screen';
 import { LiquidGlass } from '@/components/liquid-glass';
+import { createSafeAudio } from '@/lib/safe-audio';
+import {
+    GLASS_TRANSPARENCY_STORAGE_KEY,
+    DEFAULT_GLASS_TRANSPARENCY,
+    clampGlassTransparency,
+    getStoredGlassTransparency,
+    applyGlassTransparency,
+} from '@/lib/glass-settings';
 const LazyLiquidGlassClock = dynamic(
     () => import('@/components/liquid-clock').then((m) => m.LiquidGlassClock),
     { ssr: false, loading: () => null }
@@ -364,26 +372,7 @@ const SPINNER_ITEMS = [
     { id: 'h15', label: '+15 Hints', type: 'hint', amount: 15, color: 'bg-yellow-200 text-yellow-700', icon: Lightbulb, probability: 0.03 },
 ];
 
-/* Helper to prevent IDM (Internet Download Manager) from hijacking audio files */
-const createSafeAudio = (url) => {
-    return new Promise((resolve) => {
-        if (typeof window === 'undefined') {
-            resolve(null);
-            return;
-        }
-        fetch(url)
-            .then(res => res.blob())
-            .then(blob => {
-                const blobUrl = URL.createObjectURL(blob);
-                const audio = new Audio(blobUrl);
-                resolve(audio);
-            })
-            .catch(err => {
-                console.warn('Audio fetch failed, falling back to direct URL', err);
-                resolve(new Audio(url));
-            });
-    });
-};
+/* Sound effects load through /api/sfx + Web Audio API via @/lib/safe-audio */
 
 function DailySpinner({ onClose, onReward, canSpinToday, userStars, onSpinStart, forceLucky, soundVolume = 0.8 }) {
     const [spinning, setSpinning] = useState(false);
@@ -398,7 +387,7 @@ function DailySpinner({ onClose, onReward, canSpinToday, userStars, onSpinStart,
     useEffect(() => {
         if (typeof window === 'undefined') return;
         if (winAudioRef.current) return;
-        createSafeAudio('/congratulations-you-are-the-winner.mp3').then(audio => {
+        createSafeAudio('win').then(audio => {
             if (audio) {
                 audio.preload = 'auto';
                 audio.volume = Math.max(0, Math.min(1, soundVolume));
@@ -410,7 +399,7 @@ function DailySpinner({ onClose, onReward, canSpinToday, userStars, onSpinStart,
     useEffect(() => {
         if (typeof window === 'undefined') return;
         if (spinAudioRef.current) return;
-        createSafeAudio('/electric-slot-machine.mp3').then(audio => {
+        createSafeAudio('spin').then(audio => {
             if (audio) {
                 audio.preload = 'auto';
                 audio.loop = true;
@@ -495,7 +484,7 @@ function DailySpinner({ onClose, onReward, canSpinToday, userStars, onSpinStart,
         let audio = spinAudioRef.current;
         if (!audio && typeof window !== 'undefined') {
             try {
-                const created = await createSafeAudio('/electric-slot-machine.mp3');
+                const created = await createSafeAudio('spin');
                 if (created) {
                     created.preload = 'auto';
                     created.loop = true;
@@ -1231,6 +1220,22 @@ export default function Home() {
             return 0.8;
         }
     }); // 0..1
+    const [glassTransparency, setGlassTransparency] = useState(DEFAULT_GLASS_TRANSPARENCY);
+
+    useEffect(() => {
+        const stored = getStoredGlassTransparency();
+        setGlassTransparency(stored);
+        applyGlassTransparency(stored);
+    }, []);
+
+    const handleGlassTransparencyChange = useCallback((nextValue) => {
+        const clamped = clampGlassTransparency(nextValue);
+        setGlassTransparency(clamped);
+        applyGlassTransparency(clamped);
+        try {
+            localStorage.setItem(GLASS_TRANSPARENCY_STORAGE_KEY, String(clamped));
+        } catch { }
+    }, []);
 
     // Translation toggle state
         // Loading animation selection - always start with 'classic' to match SSR,
@@ -1939,7 +1944,7 @@ export default function Home() {
         if (typeof window === 'undefined') return;
         if (startAudioRef.current) return;
         
-        createSafeAudio('/start.mp3').then(audio => {
+        createSafeAudio('start').then(audio => {
             if (audio) {
                 try {
                     audio.preload = 'auto';
@@ -4703,6 +4708,59 @@ export default function Home() {
                                 <div className="mt-2 text-[11px] text-gray-400">
                                     High: full effects, Medium: lighter animation, Low: near-static + slower background polling.
                                 </div>
+                            </div>
+
+                            <div className="mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
+                                <div className="flex items-center justify-between mb-2">
+                                    <label htmlFor="glassTransparencySlider" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        Glass Transparency
+                                        <span className="ml-2 text-xs text-gray-400 font-mono">{glassTransparency}%</span>
+                                    </label>
+                                    {glassTransparency !== DEFAULT_GLASS_TRANSPARENCY && (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleGlassTransparencyChange(DEFAULT_GLASS_TRANSPARENCY)}
+                                            className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                                        >
+                                            Reset
+                                        </button>
+                                    )}
+                                </div>
+                                <input
+                                    id="glassTransparencySlider"
+                                    type="range"
+                                    min={0}
+                                    max={100}
+                                    step={1}
+                                    disabled={isLowPerformance}
+                                    value={glassTransparency}
+                                    onChange={(e) => handleGlassTransparencyChange(Number(e.target.value))}
+                                    className="w-full accent-blue-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                />
+                                <div className="mt-1 flex justify-between text-[11px] text-gray-400">
+                                    <span>Frosted (0%)</span>
+                                    <span>Balanced (50%)</span>
+                                    <span>Clear (100%)</span>
+                                </div>
+                                <div className="relative mt-3 h-12 rounded-xl overflow-hidden border border-white/30 dark:border-white/15">
+                                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-emerald-400/55 via-blue-500/50 to-purple-500/55" />
+                                    <LiquidGlass
+                                        useDisplacement={false}
+                                        disabled={isLowPerformance}
+                                        blurPx={12}
+                                        saturation={165}
+                                        tintClassName="bg-white/45 dark:bg-gray-900/55"
+                                        className="relative h-full w-full rounded-xl flex items-center justify-between px-3 text-xs font-semibold text-gray-800 dark:text-gray-100"
+                                    >
+                                        <span>Live Glass Preview</span>
+                                        <span className="font-mono opacity-80">{isLowPerformance ? 'Low Perf' : glassTransparency + '%'}</span>
+                                    </LiquidGlass>
+                                </div>
+                                {isLowPerformance && (
+                                    <div className="mt-1.5 text-[11px] text-amber-500 dark:text-amber-400">
+                                        Switch Performance Mode to Medium or High to adjust transparency.
+                                    </div>
+                                )}
                             </div>
 
                             <div className="mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
@@ -8737,7 +8795,7 @@ function TestRunner({ test, userName, userId, sessionId, userCountry, userLocati
     useEffect(() => {
         if (typeof window === 'undefined') return;
         if (celebrationAudioRef.current) return;
-        createSafeAudio('/Celebration_Sound_Effect.mp3').then(audio => {
+        createSafeAudio('celebration').then(audio => {
             if (audio) {
                 // eslint-disable-next-line
                 try {
@@ -8757,7 +8815,7 @@ function TestRunner({ test, userName, userId, sessionId, userCountry, userLocati
     useEffect(() => {
         if (typeof window === "undefined") return;
         if (bellAudioRef.current) return;
-        createSafeAudio('/51826__ejfortin__grandfather-clock-ding-dong-1782307100324.mp3').then(audio => {
+        createSafeAudio('clock').then(audio => {
             if (audio) {
                 try {
                     audio.preload = 'auto';
