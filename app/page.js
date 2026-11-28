@@ -4151,23 +4151,22 @@ export default function Home() {
                     disabled={isLowPerformance}
                     interactive={!isMediumPerformance}
                     mode="shader"
-                    displacementScale={48}
-                    blurPx={12}
-                    saturation={170}
-                    aberrationIntensity={2}
-                    tintClassName="bg-white/50 dark:bg-slate-900/50"
+                    useDisplacement={false}
+                    blurPx={10}
+                    saturation={185}
+                    tintClassName="bg-white/20 dark:bg-slate-900/50"
                     className={clsx(
                         "mb-8 rounded-[24px] sticky top-4 z-40 transition-all duration-300 ease-in-out",
                         headerExpanded
-                            ? "px-5 py-4 border border-white/40 dark:border-white/15 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.18)]"
+                            ? "px-5 py-4 border border-white/75 dark:border-white/15 shadow-[0_8px_28px_-8px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_40px_-8px_rgba(15,23,42,0.22)]"
                             : "p-0 py-2 border-transparent shadow-none bg-transparent"
                     )}
                     backdropContent={
                         !isLowPerformance ? (
                             <>
-                                <div className="absolute -top-24 -left-24 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl animate-blob" />
-                                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/12 rounded-full blur-3xl animate-blob animation-delay-4000" />
+                                <div className="absolute -top-24 -left-24 w-64 h-64 bg-sky-400/10 dark:bg-sky-500/18 rounded-full blur-3xl animate-blob" />
+                                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-indigo-400/10 dark:bg-indigo-500/18 rounded-full blur-3xl animate-blob animation-delay-2000" />
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-400/8 dark:bg-emerald-500/12 rounded-full blur-3xl animate-blob animation-delay-4000" />
                             </>
                         ) : null
                     }
@@ -5873,10 +5872,10 @@ export default function Home() {
                                             interactive={!isMediumPerformance}
                                             mode="standard"
                                             displacementScale={38}
-                                            blurPx={14}
-                                            saturation={160}
-                                            tintClassName="bg-white/38 dark:bg-slate-900/42"
-                                            className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
+                                            blurPx={10}
+                                            saturation={180}
+                                            tintClassName="bg-white/16 dark:bg-slate-900/42"
+                                            className="rounded-[28px] border border-white/70 dark:border-white/15 shadow-[0_10px_32px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
                                             contentClassName="relative z-10"
                                             backdropContent={
                                                 !isLowPerformance ? (
@@ -5970,10 +5969,10 @@ export default function Home() {
                                             interactive={!isMediumPerformance}
                                             mode="standard"
                                             displacementScale={38}
-                                            blurPx={14}
-                                            saturation={160}
-                                            tintClassName="bg-white/38 dark:bg-slate-900/42"
-                                            className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
+                                            blurPx={10}
+                                            saturation={180}
+                                            tintClassName="bg-white/16 dark:bg-slate-900/42"
+                                            className="rounded-[28px] border border-white/70 dark:border-white/15 shadow-[0_10px_32px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
                                             contentClassName="relative z-10"
                                             backdropContent={
                                                 !isLowPerformance ? (
@@ -6043,10 +6042,10 @@ export default function Home() {
                                 interactive={!isMediumPerformance}
                                 mode="standard"
                                 displacementScale={40}
-                                blurPx={14}
-                                saturation={160}
-                                tintClassName="bg-white/40 dark:bg-slate-900/45"
-                                className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-6 transition-all duration-300"
+                                blurPx={10}
+                                    saturation={180}
+                                    tintClassName="bg-white/18 dark:bg-slate-900/45"
+                                    className="rounded-[28px] border border-white/70 dark:border-white/15 shadow-[0_10px_32px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-6 transition-all duration-300"
                                 backdropContent={
                                     !isLowPerformance ? (
                                         <>
@@ -6310,10 +6309,10 @@ export default function Home() {
                                     interactive={!isMediumPerformance}
                                     mode="standard"
                                     displacementScale={40}
-                                    blurPx={14}
-                                    saturation={160}
-                                    tintClassName="bg-white/40 dark:bg-slate-900/45"
-                                    className="overflow-hidden rounded-[26px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5"
+                                    blurPx={10}
+                                    saturation={180}
+                                    tintClassName="bg-white/18 dark:bg-slate-900/45"
+                                    className="overflow-hidden rounded-[26px] border border-white/70 dark:border-white/15 shadow-[0_10px_32px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5"
                                     backdropContent={
                                         !isLowPerformance ? (
                                             <>
@@ -6584,10 +6583,10 @@ export default function Home() {
                                     interactive={!isMediumPerformance}
                                     mode="standard"
                                     displacementScale={40}
-                                    blurPx={14}
-                                    saturation={160}
-                                    tintClassName="bg-white/40 dark:bg-slate-900/45"
-                                    className="rounded-[26px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)]"
+                                    blurPx={10}
+                                    saturation={180}
+                                    tintClassName="bg-white/18 dark:bg-slate-900/45"
+                                    className="rounded-[26px] border border-white/70 dark:border-white/15 shadow-[0_10px_32px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)]"
                                     backdropContent={
                                         !isLowPerformance ? (
                                             <>
@@ -6645,7 +6644,7 @@ export default function Home() {
                                                                 "max-w-[80%] rounded-2xl px-3 py-2 text-sm shadow-sm backdrop-blur-md border",
                                                                 isMe
                                                                     ? "bg-blue-600/85 border-blue-400/40 text-white rounded-br-md"
-                                                                    : "bg-white/60 dark:bg-white/[0.08] border-white/45 dark:border-white/12 text-gray-800 dark:text-gray-100 rounded-bl-md"
+                                                                    : "bg-white/28 dark:bg-white/[0.08] border-white/65 dark:border-white/12 text-slate-800 dark:text-slate-100 rounded-bl-md"
                                                             )}>
                                                                 {!isMe && (
                                                                     <p
@@ -7904,15 +7903,15 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
             useDisplacement={false}
             disabled={isLowPerformance}
             interactive={!isMediumPerformance}
-            blurPx={14}
-            saturation={165}
-            tintClassName={isHiddenTest ? "bg-slate-900/18 dark:bg-slate-900/55" : "bg-white/46 dark:bg-white/[0.045]"}
+            blurPx={8}
+            saturation={180}
+            tintClassName={isHiddenTest ? "bg-slate-900/16 dark:bg-slate-900/55" : "bg-white/20 dark:bg-white/[0.045]"}
             disabledClassName="bg-white/95 dark:bg-slate-900/90"
             className={clsx(
-                "p-5 rounded-[20px] shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12)] hover:shadow-[0_14px_34px_-6px_rgba(15,23,42,0.2)] transition-all flex flex-col justify-between group self-start",
+                "p-5 rounded-[20px] shadow-[0_6px_22px_-6px_rgba(15,23,42,0.07)] dark:shadow-[0_8px_28px_-6px_rgba(15,23,42,0.18)] hover:shadow-[0_12px_30px_-6px_rgba(15,23,42,0.12)] dark:hover:shadow-[0_14px_34px_-6px_rgba(15,23,42,0.25)] transition-all flex flex-col justify-between group self-start",
                 isHiddenTest
                     ? "hidden-card-border"
-                    : "border border-white/50 dark:border-white/14"
+                    : "border border-white/75 dark:border-white/14"
             )}
             backdropContent={
                 !isLowPerformance ? (

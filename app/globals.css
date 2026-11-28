@@ -467,12 +467,12 @@ body {
 }
 
 .aurora-canvas {
-  background-color: #eef3f9;
+  background-color: #eaf1fa;
   background-image:
-    radial-gradient(at 14% 8%, rgba(56, 189, 248, 0.24) 0px, transparent 52%),
-    radial-gradient(at 86% 12%, rgba(99, 102, 241, 0.20) 0px, transparent 50%),
-    radial-gradient(at 52% 90%, rgba(16, 185, 129, 0.22) 0px, transparent 55%),
-    radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    radial-gradient(at 14% 8%, rgba(56, 189, 248, 0.32) 0px, transparent 52%),
+    radial-gradient(at 86% 12%, rgba(99, 102, 241, 0.26) 0px, transparent 50%),
+    radial-gradient(at 52% 90%, rgba(16, 185, 129, 0.28) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
 }
 
@@ -488,15 +488,15 @@ body {
 
 @layer components {
   .lg-pill {
-    background-color: rgba(255, 255, 255, var(--lg-pill-light-a, 0.52));
-    border: 1px solid rgba(255, 255, 255, 0.58);
-    backdrop-filter: blur(12px) saturate(160%);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 16px rgba(31, 38, 135, 0.08);
+    background-color: rgba(255, 255, 255, var(--lg-pill-light-a, 0.24));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 4px 14px rgba(15, 23, 42, 0.05);
   }
   .lg-pill:hover {
-    background-color: rgba(255, 255, 255, var(--lg-pill-hover-light-a, 0.72));
-    border-color: rgba(255, 255, 255, 0.78);
+    background-color: rgba(255, 255, 255, var(--lg-pill-hover-light-a, 0.42));
+    border-color: rgba(255, 255, 255, 0.9);
   }
   .dark .lg-pill {
     background-color: rgba(30, 41, 59, var(--lg-pill-dark-a, 0.36));
@@ -581,11 +581,11 @@ body {
   }
 
   .lg-input {
-    background-color: rgba(255, 255, 255, var(--lg-input-light-a, 0.55));
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(14px) saturate(165%);
-    -webkit-backdrop-filter: blur(14px) saturate(165%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(31, 38, 135, 0.08);
+    background-color: rgba(255, 255, 255, var(--lg-input-light-a, 0.26));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 6px 20px rgba(15, 23, 42, 0.05);
   }
   .dark .lg-input {
     background-color: rgba(30, 41, 59, var(--lg-input-dark-a, 0.36));
@@ -602,11 +602,11 @@ body {
   }
 
   .lg-panel {
-    background-color: rgba(255, 255, 255, var(--lg-panel-light-a, 0.78));
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 20px 60px rgba(15, 23, 42, 0.2);
+    background-color: rgba(255, 255, 255, var(--lg-panel-light-a, 0.48));
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 16px 48px rgba(15, 23, 42, 0.12);
   }
   .dark .lg-panel {
     background-color: rgba(15, 23, 42, var(--lg-panel-dark-a, 0.76));
@@ -615,8 +615,8 @@ body {
   }
 
   .lg-subpanel {
-    background-color: rgba(255, 255, 255, var(--lg-subpanel-light-a, 0.48));
-    border-color: rgba(255, 255, 255, 0.48);
+    background-color: rgba(255, 255, 255, var(--lg-subpanel-light-a, 0.22));
+    border-color: rgba(255, 255, 255, 0.68);
   }
   .dark .lg-subpanel {
     background-color: rgba(30, 41, 59, var(--lg-subpanel-dark-a, 0.28));

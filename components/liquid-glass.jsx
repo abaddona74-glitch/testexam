@@ -40,8 +40,8 @@ function roundedRectSDF(x, y, width, height, radius) {
 function generateShaderDisplacementMap(width, height) {
   if (typeof document === 'undefined' || width <= 0 || height <= 0) return '';
 
-  // Keep canvas generation lightweight (<2ms) while preserving exact aspect ratio
-  const maxDim = 160;
+  // Keep canvas generation lightweight while avoiding coarse quantization contours
+  const maxDim = 256;
   const scale = Math.min(1, maxDim / Math.max(width, height));
   const w = Math.max(24, Math.round(width * scale));
   const h = Math.max(24, Math.round(height * scale));
@@ -151,10 +151,10 @@ function GlassFilter({
       <defs>
         <filter
           id={id}
-          x="-35%"
-          y="-35%"
-          width="170%"
-          height="170%"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
           colorInterpolationFilters="sRGB"
         >
           <feImage
@@ -375,7 +375,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
   }, [disabled, supportsDisplacement, mode]);
 
   const specularRimShadow =
-    'inset 0 1px 0 0 rgba(255, 255, 255, 0.36), inset 1px 0 0 0 rgba(255, 255, 255, 0.18), inset -1px 0 0 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 0 rgba(255, 255, 255, 0.1), inset 0 1px 4px -1px rgba(255, 255, 255, 0.12)';
+    'inset 0 1px 0 0 rgba(255, 255, 255, 0.56), inset 1px 0 0 0 rgba(255, 255, 255, 0.28), inset -1px 0 0 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 0 rgba(255, 255, 255, 0.12), inset 0 1px 4px -1px rgba(255, 255, 255, 0.16)';
 
   const hasPositionClass = /\b(static|fixed|absolute|relative|sticky)\b/.test(
     className
@@ -451,7 +451,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
                 opacity: 'var(--lg-rim-opacity, 1)',
                 boxShadow: specularRimShadow,
                 background:
-                  'linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(255, 255, 255, 0) 55%)',
+                  'linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 26%, rgba(255, 255, 255, 0) 56%)',
               }}
             />
           )}

@@ -36,10 +36,10 @@ export default async function TimetablePage() {
         <LiquidGlass
           mode="standard"
           displacementScale={40}
-          blurPx={14}
-          saturation={165}
-          tintClassName="bg-white/50 dark:bg-slate-900/50"
-          className="rounded-[24px] border border-white/40 dark:border-white/15 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.18)] px-5 py-3.5 flex items-center justify-between"
+          blurPx={10}
+          saturation={180}
+          tintClassName="bg-white/22 dark:bg-slate-900/50"
+          className="rounded-[24px] border border-white/70 dark:border-white/15 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_40px_-8px_rgba(15,23,42,0.22)] px-5 py-3.5 flex items-center justify-between"
           backdropContent={
             <>
               <div className="absolute -top-16 -left-16 w-48 h-48 bg-emerald-500/15 rounded-full blur-3xl animate-blob" />

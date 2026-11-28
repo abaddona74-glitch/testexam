@@ -38,32 +38,30 @@ export const LiquidGlassClock = () => {
 
     return (
         <LiquidGlass
-            mode="shader"
-            displacementScale={46}
-            blurPx={12}
-            saturation={170}
-            aberrationIntensity={2}
-            tintClassName="bg-white/35 dark:bg-slate-900/35"
-            className="hidden lg:flex items-center justify-center px-3.5 py-2 rounded-2xl border border-white/35 dark:border-white/14 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.22)] select-none"
+            useDisplacement={false}
+            blurPx={10}
+            saturation={185}
+            tintClassName="bg-white/18 dark:bg-white/[0.06]"
+            className="hidden lg:flex items-center justify-center px-3.5 py-2 rounded-2xl border border-white/75 dark:border-white/14 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.45)] select-none"
             backdropContent={
                 <>
-                    <div className="absolute -top-10 -left-10 w-24 h-24 bg-blue-500/35 rounded-full blur-2xl animate-blob" />
-                    <div className="absolute -bottom-10 -right-10 w-24 h-24 bg-purple-500/35 rounded-full blur-2xl animate-blob animation-delay-2000" />
+                    <div className="absolute -top-6 -left-6 w-20 h-20 bg-sky-400/14 rounded-full blur-xl" />
+                    <div className="absolute -bottom-6 -right-6 w-20 h-20 bg-indigo-400/12 rounded-full blur-xl" />
                 </>
             }
         >
             {/* Content */}
-            <div className="relative z-10 flex items-baseline gap-1.5 text-gray-800 dark:text-white drop-shadow-sm font-mono tracking-widest">
-                <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300">
+            <div className="relative z-10 flex items-baseline gap-1.5 text-slate-800 dark:text-white font-mono tracking-widest">
+                <span className="text-xl font-bold text-slate-900 dark:text-white">
                     {timeStr}
                 </span>
                 <span className="text-xs font-medium opacity-60 w-[18px]">
                     {seconds}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-gray-100/80 dark:bg-gray-800/80 px-1 rounded text-gray-600 dark:text-gray-300">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-white/50 dark:bg-white/10 border border-white/60 dark:border-white/10 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-300">
                     {ampm}
                 </span>
-                <span className="ml-3 pl-3 border-l border-gray-300/80 dark:border-gray-600/80 flex items-center">
+                <span className="ml-3 pl-3 border-l border-slate-400/30 dark:border-white/15 flex items-center">
                     <WeatherWidget className="text-base font-medium" />
                 </span>
             </div>
