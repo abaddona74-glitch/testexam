@@ -84,7 +84,7 @@ import '@/lib/device-tier'; // Auto-detect device performance tier
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
-      <body className={`${plusJakartaSans.className} aurora-canvas antialiased`}>
+      <body className={`${plusJakartaSans.className} bg-emerald-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased`}>
         <PerformancePolyfill />
         {/* Yandex SmartCaptcha — component orqali yuklanadi (layout.js dan script olib tashlandi) */}
         <ThemeProvider
@@ -98,7 +98,7 @@ export default function RootLayout({ children }) {
           <ExtensionGuard>{children}</ExtensionGuard>
           <InstallPrompt />
           <SpeedInsights />
-          <footer className="py-8 mt-4 text-center text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-white/10">
+          <footer className="py-8 mt-8 text-center text-sm text-gray-500 dark:text-gray-400 border-t border-gray-200/70 dark:border-gray-800/80">
             <div className="container mx-auto px-4">
                <p className="font-medium">© {new Date().getFullYear()} Test Exam Uz - Online Tests Platform Uzbekistan.</p>
                <div className="mt-2 flex items-center justify-center gap-3 flex-wrap">

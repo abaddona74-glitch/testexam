@@ -4088,14 +4088,14 @@ export default function Home() {
 
     return (
         <main className={clsx(
-            "relative isolate min-h-screen text-slate-900 dark:text-slate-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
+            "relative isolate min-h-screen bg-emerald-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
             isLowPerformance ? "perf-low" : isMediumPerformance ? "perf-medium" : "perf-high"
         )}>
             {!isLowPerformance && (
                 <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-                    <div className="absolute -top-36 -left-24 w-[36rem] h-[36rem] rounded-full bg-emerald-400/22 dark:bg-emerald-500/14 blur-3xl" />
-                    <div className="absolute top-1/4 -right-28 w-[34rem] h-[34rem] rounded-full bg-sky-400/20 dark:bg-sky-500/15 blur-3xl" />
-                    <div className="absolute -bottom-36 left-1/3 w-[34rem] h-[34rem] rounded-full bg-indigo-400/20 dark:bg-indigo-500/15 blur-3xl" />
+                    <div className="absolute -top-32 -left-24 w-[32rem] h-[32rem] rounded-full bg-emerald-300/25 dark:bg-emerald-500/10 blur-3xl" />
+                    <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-300/20 dark:bg-blue-600/10 blur-3xl" />
+                    <div className="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-indigo-300/20 dark:bg-purple-600/10 blur-3xl" />
                 </div>
             )}
             <style jsx global>{`

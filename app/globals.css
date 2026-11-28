@@ -24,14 +24,12 @@
   --background-end-rgb: 10, 10, 10;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
-  transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden; /* Fix layout shift scrollbar */
-  width: 100%;
+@layer base {
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden; /* Fix layout shift scrollbar */
+    width: 100%;
+  }
 }
 
 
@@ -458,32 +456,10 @@ body {
 @layer base {
   body {
     font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
-    color: var(--foreground);
-    background: var(--background);
   }
   code, pre, .font-mono {
     font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   }
-}
-
-.aurora-canvas {
-  background-color: #eaf1fa;
-  background-image:
-    radial-gradient(at 14% 8%, rgba(56, 189, 248, 0.32) 0px, transparent 52%),
-    radial-gradient(at 86% 12%, rgba(99, 102, 241, 0.26) 0px, transparent 50%),
-    radial-gradient(at 52% 90%, rgba(16, 185, 129, 0.28) 0px, transparent 55%),
-    radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-}
-
-.dark .aurora-canvas {
-  background-color: #050814;
-  background-image:
-    radial-gradient(at 12% 10%, rgba(16, 185, 129, 0.16) 0px, transparent 50%),
-    radial-gradient(at 88% 14%, rgba(56, 189, 248, 0.18) 0px, transparent 48%),
-    radial-gradient(at 52% 88%, rgba(99, 102, 241, 0.18) 0px, transparent 56%),
-    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
 }
 
 @layer components {
