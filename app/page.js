@@ -4088,14 +4088,14 @@ export default function Home() {
 
     return (
         <main className={clsx(
-            "relative isolate min-h-screen bg-emerald-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
+            "relative isolate min-h-screen text-slate-900 dark:text-slate-100 font-sans p-4 md:p-8 pb-12 md:pb-32",
             isLowPerformance ? "perf-low" : isMediumPerformance ? "perf-medium" : "perf-high"
         )}>
             {!isLowPerformance && (
                 <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-                    <div className="absolute -top-32 -left-24 w-[32rem] h-[32rem] rounded-full bg-emerald-300/25 dark:bg-emerald-500/10 blur-3xl" />
-                    <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-300/20 dark:bg-blue-600/10 blur-3xl" />
-                    <div className="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-indigo-300/20 dark:bg-purple-600/10 blur-3xl" />
+                    <div className="absolute -top-36 -left-24 w-[36rem] h-[36rem] rounded-full bg-emerald-400/22 dark:bg-emerald-500/14 blur-3xl" />
+                    <div className="absolute top-1/4 -right-28 w-[34rem] h-[34rem] rounded-full bg-sky-400/20 dark:bg-sky-500/15 blur-3xl" />
+                    <div className="absolute -bottom-36 left-1/3 w-[34rem] h-[34rem] rounded-full bg-indigo-400/20 dark:bg-indigo-500/15 blur-3xl" />
                 </div>
             )}
             <style jsx global>{`
@@ -4155,19 +4155,19 @@ export default function Home() {
                     blurPx={12}
                     saturation={170}
                     aberrationIntensity={2}
-                    tintClassName="bg-white/55 dark:bg-gray-900/60"
+                    tintClassName="bg-white/50 dark:bg-slate-900/50"
                     className={clsx(
-                        "mb-8 rounded-2xl sticky top-4 z-40 transition-all duration-300 ease-in-out",
+                        "mb-8 rounded-[24px] sticky top-4 z-40 transition-all duration-300 ease-in-out",
                         headerExpanded
-                            ? "p-6 border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]"
+                            ? "px-5 py-4 border border-white/40 dark:border-white/15 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.18)]"
                             : "p-0 py-2 border-transparent shadow-none bg-transparent"
                     )}
                     backdropContent={
                         !isLowPerformance ? (
                             <>
-                                <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl animate-blob" />
-                                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-blob animation-delay-4000" />
+                                <div className="absolute -top-24 -left-24 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl animate-blob" />
+                                <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/12 rounded-full blur-3xl animate-blob animation-delay-4000" />
                             </>
                         ) : null
                     }
@@ -4182,58 +4182,53 @@ export default function Home() {
                         )}
                     >
                         <div className="flex justify-between items-center gap-3 min-w-max md:min-w-0 md:w-full pr-1">
-                        <div className="flex items-center gap-2 md:gap-4">
+                        <div className="flex items-center gap-3">
+                            <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/35 text-sky-600 dark:text-sky-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-md">
+                                <Sparkles size={17} />
+                            </span>
                             <div>
-                                <h1 className="text-lg md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                                <h1 className="text-lg md:text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-700 dark:from-white dark:via-sky-200 dark:to-indigo-300 bg-clip-text text-transparent">
                                     Exam Platform
                                 </h1>
                             </div>
                         </div>
-                        <div className="flex gap-1 md:gap-2 items-center">
-                            <div className="mr-4">
+                        <div className="flex gap-1.5 md:gap-2 items-center">
+                            <div className="mr-2 md:mr-3">
                                 {!isLowPerformance ? <LazyLiquidGlassClock /> : null}
                             </div>
 
                             {/* Daily Spinner */}
                             <button
                                 onClick={() => { playStartSound(); setShowSpinner(true); }}
-                                className="p-1.5 md:p-2 rounded-lg text-fuchsia-500 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-900/20 transition-colors relative flex items-center gap-1"
+                                className="p-2 rounded-xl text-fuchsia-500 dark:text-fuchsia-400 hover:bg-white/55 dark:hover:bg-white/10 transition-colors relative flex items-center gap-1"
                                 title="Daily Spin"
                             >
                                 <Gift size={18} className={clsx("md:w-5 md:h-5", canSpin ? "animate-bounce" : "")} />
                                 {canSpin && (
-                                    <span className="absolute top-1 right-1 w-1.5 h-1.5 md:w-2 md:h-2 bg-red-500 rounded-full animate-ping" />
+                                    <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 md:w-2 md:h-2 bg-rose-500 rounded-full animate-ping" />
                                 )}
                                 {!canSpin && !canSpinToday && (
-                                    <span className="text-[10px] font-mono font-medium hidden md:block">Come back tomorrow</span>
+                                    <span className="text-[10px] font-mono font-medium hidden md:block text-slate-500 dark:text-slate-400">Tomorrow</span>
                                 )}
                             </button>
 
                             <button
                                 onClick={() => { playStartSound(); setShowInviteModal(true); }}
-                                className="p-1.5 md:p-2 rounded-lg text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors relative flex items-center gap-1"
+                                className="px-2.5 py-2 rounded-xl text-sky-600 dark:text-sky-400 hover:bg-white/55 dark:hover:bg-white/10 transition-colors relative flex items-center gap-1.5"
                                 title="Invite Friends"
                             >
-                                <Users size={18} className="md:w-5 md:h-5" />
-                                <span className="hidden md:inline text-xs font-medium ml-0.5">Invite</span>
+                                <Users size={18} className="md:w-[19px] md:h-[19px]" />
+                                <span className="hidden md:inline text-xs font-semibold">Invite</span>
                             </button>
-                            {/* Support Project - Hidden for now */}
-                            {/* <button
-                                onClick={() => { playStartSound(); setShowDonateModal(true); }}
-                                className="p-1.5 md:p-2 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors animate-pulse"
-                                title="Support Project"
-                            >
-                                <Heart size={18} className="md:w-5 md:h-5" />
-                            </button> */}
                             <button
                                 onClick={() => { playStartSound(); setView('history'); }}
                                 className={clsx(
-                                    "p-1.5 md:p-2 rounded-lg transition-colors",
-                                    view === 'history' ? "bg-blue-500/15 text-blue-600 dark:text-blue-400" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10"
+                                    "p-2 rounded-xl transition-colors",
+                                    view === 'history' ? "lg-pill-active text-sky-600 dark:text-sky-300" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/55 dark:hover:bg-white/10"
                                 )}
                                 title="History"
                             >
-                                <Clock size={18} className="md:w-5 md:h-5" />
+                                <Clock size={18} className="md:w-[19px] md:h-[19px]" />
                             </button>
                             <button
                                 onClick={() => {
@@ -4241,9 +4236,10 @@ export default function Home() {
                                     setNameInput(userName);
                                     setShowSettings(true);
                                 }}
-                                className="p-1.5 md:p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10 rounded-lg transition-colors"
+                                title="Settings"
+                                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/55 dark:hover:bg-white/10 rounded-xl transition-colors"
                             >
-                                <Settings size={18} className="md:w-5 md:h-5" />
+                                <Settings size={18} className="md:w-[19px] md:h-[19px]" />
                             </button>
                             <div className="mx-0.5 md:mx-1 scale-90 md:scale-100">
                                 <ThemeToggle onToggle={playStartSound} />
@@ -4251,18 +4247,18 @@ export default function Home() {
                             {/* Achievements Icon */}
                             <button
                                 onClick={() => { playStartSound(); setShowAchievements(!showAchievements); }}
-                                className="p-1.5 md:p-2 rounded-lg transition-colors relative text-orange-500 hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-gray-800"
+                                className="p-2 rounded-xl transition-colors relative text-amber-500 dark:text-amber-400 hover:bg-white/55 dark:hover:bg-white/10"
                                 title="Achievements"
                             >
-                                <Trophy size={18} className="md:w-5 md:h-5" />
-                                {unlockedLeagues.includes('Mythic') && <span className="absolute top-1 right-1 w-1.5 h-1.5 md:w-2 md:h-2 bg-red-500 rounded-full animate-pulse" />}
+                                <Trophy size={18} className="md:w-[19px] md:h-[19px]" />
+                                {unlockedLeagues.includes('Mythic') && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 md:w-2 md:h-2 bg-rose-500 rounded-full animate-pulse" />}
                             </button>
 
                             {/* Stars Icon */}
                             <div className="relative group">
-                                <div className="relative flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/10 px-1.5 py-1 md:px-2 md:py-1.5 rounded-lg border border-yellow-200 dark:border-yellow-700/30 cursor-help">
-                                    <img src="/star.gif" alt="Star" className="w-[18px] h-[18px] md:w-6 md:h-6 object-contain" />
-                                    <span className="text-xs md:text-sm font-bold text-yellow-700 dark:text-yellow-500">{userStars}</span>
+                                <div className="relative flex items-center gap-1.5 bg-amber-400/15 dark:bg-amber-400/12 px-2.5 py-1.5 rounded-full border border-amber-400/40 dark:border-amber-400/30 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] cursor-help">
+                                    <img src="/star.gif" alt="Star" className="w-[18px] h-[18px] md:w-5 md:h-5 object-contain" />
+                                    <span className="text-xs md:text-sm font-mono font-bold text-amber-700 dark:text-amber-300">{userStars}</span>
                                     
                                     {/* Floating Damage Text */}
                                     {starFloaters.map(floater => (
@@ -5644,16 +5640,19 @@ export default function Home() {
                         {/* Main Content */}
                         <div className="transition-all duration-500 ease-in-out space-y-8 flex-1 w-full min-w-0">
                             <section>
-                                <div className="flex justify-between items-end mb-6">
-                                    <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-                                        <List className="text-blue-500" /> Available Tests
+                                <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+                                    <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                                        <span className="p-2 rounded-xl lg-subpanel border text-sky-600 dark:text-sky-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
+                                            <List size={18} />
+                                        </span>
+                                        Available Tests
                                     </h2>
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2.5">
                                         <Link
                                             href="/timetable"
-                                            className="backdrop-blur-md bg-emerald-600/85 hover:bg-emerald-500/90 text-white px-4 py-2 rounded-xl border border-emerald-300/40 flex items-center gap-2 text-sm font-medium transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_rgba(16,185,129,0.28)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_24px_rgba(16,185,129,0.38)] transform hover:-translate-y-0.5"
+                                            className="lg-cta-emerald px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold transition-all"
                                         >
-                                            <Calendar size={16} /> Timetable
+                                            <Calendar size={15} /> Timetable
                                         </Link>
                                         <button
                                             onClick={() => {
@@ -5668,32 +5667,32 @@ export default function Home() {
                                             disabled={!canUploadTests}
                                             title={!canUploadTests ? 'Upload is temporarily disabled' : 'Upload a new test'}
                                             className={clsx(
-                                                "backdrop-blur-md bg-blue-600/85 hover:bg-blue-500/90 text-white px-4 py-2 rounded-xl border border-blue-300/40 flex items-center gap-2 text-sm font-medium transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_rgba(37,99,235,0.28)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_24px_rgba(37,99,235,0.38)] transform hover:-translate-y-0.5",
-                                                !canUploadTests && "opacity-50 cursor-not-allowed hover:bg-blue-600/85 hover:translate-y-0"
+                                                "lg-cta-primary px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold transition-all",
+                                                !canUploadTests && "opacity-50 cursor-not-allowed"
                                             )}
                                         >
-                                            <Upload size={16} /> Upload Test
+                                            <Upload size={15} /> Upload Test
                                         </button>
                                     </div>
                                 </div>
 
                                 {/* Filter and Sort Row */}
-                                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-                                    {/* University Filter */}
+                                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                                    {/* University Segmented Glass Rail */}
                                     {universities.length > 0 ? (
-                                        <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-hide mask-fade-sides no-scrollbar">
+                                        <div className="inline-flex items-center gap-1 lg-subpanel border p-1 rounded-2xl backdrop-blur-md overflow-x-auto max-w-full scrollbar-hide no-scrollbar">
                                             {universities.map(uni => (
                                                 <button
                                                     key={uni}
                                                     onClick={() => {
                                                         setSelectedUniversity(uni);
-                                                        setSelectedDirection('All'); // Reset direction when university changes
+                                                        setSelectedDirection('All');
                                                     }}
                                                     className={clsx(
-                                                        "px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all",
+                                                        "px-3.5 py-1.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all",
                                                         selectedUniversity === uni
-                                                            ? "lg-pill-active text-blue-600 dark:text-blue-300"
-                                                            : "lg-pill text-gray-600 dark:text-gray-300"
+                                                            ? "lg-pill-active text-sky-700 dark:text-sky-200"
+                                                            : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-white/[0.06]"
                                                     )}
                                                 >
                                                     {uni}
@@ -5703,13 +5702,13 @@ export default function Home() {
                                     ) : <div></div>}
 
                                     {/* Sorting Dropdown */}
-                                    <div className="flex items-center gap-3 shrink-0 self-start lg:self-auto">
-                                        <label htmlFor="testSortOrder" className="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Sort by:</label>
+                                    <div className="flex items-center gap-2.5 shrink-0 self-start lg:self-auto">
+                                        <label htmlFor="testSortOrder" className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Sort by</label>
                                         <select
                                             id="testSortOrder"
                                             value={testSortOrder}
                                             onChange={(e) => setTestSortOrder(e.target.value)}
-                                            className="lg-input px-4 py-2 rounded-xl outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm font-medium text-gray-700 dark:text-gray-200 cursor-pointer"
+                                            className="lg-input px-3.5 py-2 rounded-xl outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-500/20 transition-all text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
                                         >
                                             <option value="name-asc">Alphabetical (A-Z)</option>
                                             <option value="name-desc">Alphabetical (Z-A)</option>
@@ -5719,19 +5718,18 @@ export default function Home() {
                                     </div>
                                 </div>
 
-                                {/* Direction Filter (Only if University selected) */}
-                                {selectedUniversity !== 'All' && availableDirections.length > 2 && ( // > 2 because 'All' is always there, and if only 1 real direction exists (e.g. 'General'), maybe we don't need to show? User asked for buttons though. 
-                                    // Actually user wants buttons. Let's show if length > 1 (All + 1 real).
-                                    <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide mask-fade-sides no-scrollbar">
+                                {/* Direction Filter */}
+                                {selectedUniversity !== 'All' && availableDirections.length > 2 && (
+                                    <div className="inline-flex items-center gap-1 lg-subpanel border p-1 rounded-full backdrop-blur-md mb-5 overflow-x-auto max-w-full scrollbar-hide no-scrollbar">
                                         {availableDirections.map(dir => (
                                             <button
                                                 key={dir}
                                                 onClick={() => setSelectedDirection(dir)}
                                                 className={clsx(
-                                                    "px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all",
+                                                    "px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all",
                                                     selectedDirection === dir
-                                                        ? "lg-pill-active !border-purple-400/70 !bg-purple-500/15 text-purple-600 dark:text-purple-300"
-                                                        : "lg-pill text-gray-600 dark:text-gray-300"
+                                                        ? "lg-pill-active !border-indigo-400/65 !bg-indigo-500/18 text-indigo-700 dark:text-indigo-200"
+                                                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                                                 )}
                                             >
                                                 {dir}
@@ -5743,7 +5741,7 @@ export default function Home() {
                                 {/* Search & Suggestions */}
                                 <div className="relative mb-6" ref={searchSectionRef}>
                                     <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                                        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400" size={18} />
                                         <input
                                             type="text"
                                             placeholder="Search tests..."
@@ -5779,7 +5777,7 @@ export default function Home() {
                                             }}
                                             onFocus={() => setShowSuggestions(true)}
                                             onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                                            className="lg-input w-full pl-10 pr-4 py-3 rounded-2xl focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400/60 outline-none transition-all text-gray-800 dark:text-gray-100 placeholder:text-gray-400"
+                                            className="lg-input w-full pl-11 pr-10 py-3 rounded-2xl focus:ring-2 focus:ring-sky-500/35 focus:border-sky-400/60 outline-none transition-all text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-sm"
                                         />
                                         {searchQuery && (
                                             <button 
@@ -5877,29 +5875,36 @@ export default function Home() {
                                             displacementScale={38}
                                             blurPx={14}
                                             saturation={160}
-                                            tintClassName="bg-white/40 dark:bg-gray-900/50"
-                                            className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6 transition-all duration-300"
+                                            tintClassName="bg-white/38 dark:bg-slate-900/42"
+                                            className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
                                             contentClassName="relative z-10"
                                             backdropContent={
                                                 !isLowPerformance ? (
                                                     <>
-                                                        <div className="absolute -top-24 -left-24 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl animate-blob" />
-                                                        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-500/12 rounded-full blur-3xl animate-blob animation-delay-2000" />
+                                                        <div className="absolute -top-24 -left-24 w-72 h-72 bg-amber-400/12 rounded-full blur-3xl animate-blob" />
+                                                        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-sky-500/14 rounded-full blur-3xl animate-blob animation-delay-2000" />
                                                     </>
                                                 ) : null
                                             }
                                         >
-                                            <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
-                                                <span className="bg-yellow-400/20 dark:bg-yellow-500/20 border border-yellow-400/30 text-yellow-600 dark:text-yellow-400 p-2 rounded-xl backdrop-blur-sm">
-                                                    <Folder size={20} className="fill-current" />
+                                            <div className="flex items-center justify-between gap-3 mb-5">
+                                                <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
+                                                    <span className="bg-gradient-to-br from-amber-400/20 to-orange-500/15 border border-amber-400/35 text-amber-600 dark:text-amber-300 p-2.5 rounded-2xl backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
+                                                        <Folder size={18} />
+                                                    </span>
+                                                    {category}
+                                                </h3>
+                                                <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full lg-subpanel border text-slate-600 dark:text-slate-300">
+                                                    {categoryTests.length} {categoryTests.length === 1 ? 'test' : 'tests'}
                                                 </span>
-                                                {category}
-                                            </h3>
+                                            </div>
                                             <div className="grid md:grid-cols-2 gap-4 items-start">
                                                 {categoryTests.length > 0 ? categoryTests.map(test => {
                                                     const isCommunity = test.type === 'uploaded';
                                                     const badgeLabel = isCommunity ? "Community" : "Official";
-                                                    const badgeColor = isCommunity ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700";
+                                                    const badgeColor = isCommunity
+                                                        ? "bg-emerald-400/15 dark:bg-emerald-400/12 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35"
+                                                        : "bg-sky-400/15 dark:bg-sky-400/12 text-sky-700 dark:text-sky-300 border border-sky-400/35";
 
                                                     // Check if Updated recently (within 1 day)
                                                     const isUpdated = test.updatedAt && (new Date() - new Date(test.updatedAt) < 1 * 24 * 60 * 60 * 1000);
@@ -5967,24 +5972,29 @@ export default function Home() {
                                             displacementScale={38}
                                             blurPx={14}
                                             saturation={160}
-                                            tintClassName="bg-white/40 dark:bg-gray-900/50"
-                                            className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6 transition-all duration-300"
+                                            tintClassName="bg-white/38 dark:bg-slate-900/42"
+                                            className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5 md:p-6 transition-all duration-300"
                                             contentClassName="relative z-10"
                                             backdropContent={
                                                 !isLowPerformance ? (
                                                     <>
-                                                        <div className="absolute -top-24 -left-24 w-72 h-72 bg-blue-500/12 rounded-full blur-3xl animate-blob" />
-                                                        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/12 rounded-full blur-3xl animate-blob animation-delay-2000" />
+                                                        <div className="absolute -top-24 -left-24 w-72 h-72 bg-sky-500/14 rounded-full blur-3xl animate-blob" />
+                                                        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/14 rounded-full blur-3xl animate-blob animation-delay-2000" />
                                                     </>
                                                 ) : null
                                             }
                                         >
-                                            <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
-                                                <span className="bg-blue-400/20 dark:bg-blue-500/20 border border-blue-400/30 text-blue-600 dark:text-blue-400 p-2 rounded-xl backdrop-blur-sm">
-                                                    <Upload size={20} />
+                                            <div className="flex items-center justify-between gap-3 mb-5">
+                                                <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
+                                                    <span className="bg-gradient-to-br from-sky-400/20 to-indigo-500/15 border border-sky-400/35 text-sky-600 dark:text-sky-300 p-2.5 rounded-2xl backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
+                                                        <Upload size={18} />
+                                                    </span>
+                                                    Uploaded / Community
+                                                </h3>
+                                                <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full lg-subpanel border text-slate-600 dark:text-slate-300">
+                                                    {filteredUploadedTests.length} {filteredUploadedTests.length === 1 ? 'test' : 'tests'}
                                                 </span>
-                                                Uploaded / Community
-                                            </h3>
+                                            </div>
                                             <div className="grid md:grid-cols-2 gap-4 items-start">
                                                 {filteredUploadedTests.map(test => (
                                                     <TestCard
@@ -5995,7 +6005,7 @@ export default function Home() {
                                                         onDelete={handleDeleteTest}
                                                         onEdit={handleEditTestOpen}
                                                         badge="Community"
-                                                        badgeColor="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                                                        badgeColor="bg-emerald-400/15 dark:bg-emerald-400/12 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35"
                                                         hasProgress={!!savedProgress[test.id]}
                                                         isLocked={false}
                                                         isUnlocked={false}
@@ -6016,8 +6026,8 @@ export default function Home() {
                                             interactive={false}
                                             mode="standard"
                                             blurPx={14}
-                                            tintClassName="bg-white/40 dark:bg-gray-900/45"
-                                            className="col-span-2 p-12 text-center text-gray-500 dark:text-gray-400 border border-dashed border-white/50 dark:border-white/15 rounded-2xl shadow-[0_8px_32px_0_rgba(31,38,135,0.1)]"
+                                            tintClassName="bg-white/38 dark:bg-slate-900/42"
+                                            className="col-span-2 p-12 text-center text-slate-500 dark:text-slate-400 border border-dashed border-white/50 dark:border-white/15 rounded-[28px] shadow-[0_12px_36px_-10px_rgba(15,23,42,0.18)]"
                                             contentClassName="relative z-10"
                                         >
                                             No tests available. Upload one to get started.
@@ -6035,12 +6045,12 @@ export default function Home() {
                                 displacementScale={40}
                                 blurPx={14}
                                 saturation={160}
-                                tintClassName="bg-white/45 dark:bg-gray-900/55"
-                                className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6 transition-all duration-300"
+                                tintClassName="bg-white/40 dark:bg-slate-900/45"
+                                className="rounded-[28px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-6 transition-all duration-300"
                                 backdropContent={
                                     !isLowPerformance ? (
                                         <>
-                                            <div className="absolute -top-32 -right-32 w-80 h-80 bg-yellow-400/15 rounded-full blur-3xl animate-blob" />
+                                            <div className="absolute -top-32 -right-32 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl animate-blob" />
                                             <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-orange-500/15 rounded-full blur-3xl animate-blob animation-delay-4000" />
                                         </>
                                     ) : null
@@ -6048,8 +6058,11 @@ export default function Home() {
                             >
 
                                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
-                                    <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-                                        <Trophy className="text-yellow-500" /> Leaderboard
+                                    <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                                        <span className="p-2 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-500 dark:text-amber-300 backdrop-blur-md">
+                                            <Trophy size={18} />
+                                        </span>
+                                        Leaderboard
                                     </h2>
 
                                     <div className="flex flex-wrap justify-center items-center gap-3">
@@ -6134,10 +6147,10 @@ export default function Home() {
                                                             <td className="py-4 px-2 flex justify-center">
                                                                 {idx < 3 ? (
                                                                     <div className={clsx(
-                                                                        "w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-sm border-2",
-                                                                        idx === 0 ? "bg-yellow-100 text-yellow-700 border-yellow-200" :
-                                                                            idx === 1 ? "bg-gray-100 text-gray-700 border-gray-200" :
-                                                                                "bg-orange-50 text-orange-800 border-orange-200"
+                                                                        "w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold backdrop-blur-md border shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+                                                                        idx === 0 ? "bg-amber-400/20 text-amber-700 dark:text-amber-300 border-amber-400/45" :
+                                                                            idx === 1 ? "bg-slate-300/25 dark:bg-slate-400/15 text-slate-700 dark:text-slate-200 border-slate-400/40" :
+                                                                                "bg-orange-400/20 text-orange-700 dark:text-orange-300 border-orange-400/40"
                                                                     )}>
                                                                         {idx + 1}
                                                                     </div>
@@ -6299,25 +6312,25 @@ export default function Home() {
                                     displacementScale={40}
                                     blurPx={14}
                                     saturation={160}
-                                    tintClassName="bg-white/45 dark:bg-gray-900/55"
-                                    className="overflow-hidden rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] p-6"
+                                    tintClassName="bg-white/40 dark:bg-slate-900/45"
+                                    className="overflow-hidden rounded-[26px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)] p-5"
                                     backdropContent={
                                         !isLowPerformance ? (
                                             <>
-                                                <div className="absolute -top-10 -left-10 w-40 h-40 bg-green-500/20 rounded-full blur-xl animate-blob" />
-                                                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-xl animate-blob animation-delay-2000" />
+                                                <div className="absolute -top-10 -left-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-xl animate-blob" />
+                                                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-teal-500/18 rounded-full blur-xl animate-blob animation-delay-2000" />
                                             </>
                                         ) : null
                                     }
                                 >
 
-                                    <div className="relative z-10 flex items-center gap-2 mb-4">
+                                    <div className="relative z-10 flex items-center gap-2.5 mb-4">
                                         <div className="relative">
-                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                            <div className="w-2.5 h-2.5 bg-green-500 rounded-full relative"></div>
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                            <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full relative"></div>
                                         </div>
-                                        <h3 className="font-bold text-gray-800 dark:text-gray-200">Online Users</h3>
-                                        <span className="text-xs font-mono text-gray-400 ml-auto bg-gray-50/50 dark:bg-gray-950/50 px-2 py-0.5 rounded-full border border-gray-100 dark:border-gray-800/50 backdrop-blur-sm">
+                                        <h3 className="font-bold tracking-tight text-slate-900 dark:text-white">Online Users</h3>
+                                        <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 ml-auto lg-subpanel px-2.5 py-0.5 rounded-full border backdrop-blur-sm">
                                             {renderableActiveUsers.length}
                                         </span>
                                     </div>
@@ -6336,24 +6349,24 @@ export default function Home() {
                                                     const isMe = user.userId === userId;
                                                     return (
                                                         <div key={user.userId || idx} className={clsx(
-                                                            "flex items-center gap-3 p-2 rounded-xl transition-all border transform-gpu backdrop-blur-sm",
+                                                            "flex items-center gap-3 p-2.5 rounded-2xl transition-all border transform-gpu backdrop-blur-sm",
                                                             isMe
-                                                                ? "bg-blue-500/12 dark:bg-blue-500/15 border-blue-400/40 dark:border-blue-400/25"
-                                                                : "bg-white/35 dark:bg-white/[0.04] hover:bg-white/60 dark:hover:bg-white/[0.08] border-white/40 dark:border-white/10"
+                                                                ? "bg-sky-500/14 dark:bg-sky-500/15 border-sky-400/45 dark:border-sky-400/30"
+                                                                : "lg-subpanel border hover:bg-white/60 dark:hover:bg-white/[0.08]"
                                                         )}>
                                                             <div className={clsx(
-                                                                "w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border",
+                                                                "w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border backdrop-blur-sm shrink-0",
                                                                 isMe
-                                                                    ? "bg-blue-600 text-white border-blue-600 animate-float"
-                                                                    : "bg-gradient-to-br from-blue-100 to-indigo-100 text-indigo-600 border-indigo-200"
+                                                                    ? "bg-sky-500/85 text-white border-sky-300/60 shadow-sm animate-float"
+                                                                    : "bg-indigo-400/18 dark:bg-indigo-400/20 text-indigo-700 dark:text-indigo-200 border-indigo-400/35"
                                                             )}>
                                                                 {isMe ? <User size={14} /> : (user.name || '?').charAt(0).toUpperCase()}
                                                             </div>
                                                             <div className="flex-1 min-w-0">
-                                                                <div className="flex justify-between items-center">
+                                                                <div className="flex justify-between items-center gap-1">
                                                                     <div className="flex items-center gap-1.5 truncate">
                                                                         {user.stars !== undefined && (
-                                                                            <span className="flex items-center gap-0.5 text-[10px] font-bold text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-[#1a1b26] px-1 py-0.5 rounded border border-yellow-100 dark:border-yellow-600/30" title="Total Stars">
+                                                                            <span className="flex items-center gap-0.5 text-[10px] font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-400/15 dark:bg-amber-400/12 px-1.5 py-0.5 rounded-full border border-amber-400/35" title="Total Stars">
                                                                                 <span>⭐</span>{user.stars}
                                                                             </span>
                                                                         )}
@@ -6426,8 +6439,8 @@ export default function Home() {
                                         )}
                                     </div>
 
-                                    <div className="mt-6 pt-4 border-t border-gray-50">
-                                        <p className="text-xs text-center text-gray-400">
+                                    <div className="mt-5 pt-3.5 border-t border-slate-200/60 dark:border-white/10">
+                                        <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
                                             Shows users currently active in a test
                                         </p>
                                     </div>
@@ -6573,39 +6586,39 @@ export default function Home() {
                                     displacementScale={40}
                                     blurPx={14}
                                     saturation={160}
-                                    tintClassName="bg-white/45 dark:bg-gray-900/55"
-                                    className="rounded-2xl border border-white/30 dark:border-white/15 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]"
+                                    tintClassName="bg-white/40 dark:bg-slate-900/45"
+                                    className="rounded-[26px] border border-white/40 dark:border-white/15 shadow-[0_14px_42px_-12px_rgba(15,23,42,0.22)]"
                                     backdropContent={
                                         !isLowPerformance ? (
                                             <>
-                                                <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/15 rounded-full blur-xl animate-blob" />
-                                                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/15 rounded-full blur-xl animate-blob animation-delay-2000" />
+                                                <div className="absolute -top-10 -right-10 w-40 h-40 bg-sky-500/18 rounded-full blur-xl animate-blob" />
+                                                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/18 rounded-full blur-xl animate-blob animation-delay-2000" />
                                             </>
                                         ) : null
                                     }
                                 >
 
-                                    <div className="relative z-10 p-4 border-b border-gray-100 dark:border-gray-800/50">
+                                    <div className="relative z-10 p-4 border-b border-slate-200/60 dark:border-white/10">
                                         <div className="flex items-center justify-between">
-                                            <h3 className="font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                                                <MessageCircle className="text-blue-500 dark:text-blue-400" size={18} /> Live Chat
+                                            <h3 className="font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                                                <MessageCircle className="text-sky-500 dark:text-sky-400" size={18} /> Live Chat
                                             </h3>
-                                            <div className="flex gap-1">
+                                            <div className="flex gap-1.5">
                                                 <button
                                                     onClick={() => { setChatMode('public'); setChatDmPartner(null); }}
                                                     className={clsx(
-                                                        "text-[10px] font-bold px-2 py-1 rounded-lg transition-colors",
-                                                        chatMode === 'public' ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200"
+                                                        "text-[11px] font-semibold px-2.5 py-1 rounded-full transition-all flex items-center",
+                                                        chatMode === 'public' ? "lg-cta-primary" : "lg-pill text-slate-600 dark:text-slate-300"
                                                     )}
                                                 >
-                                                    <Users size={12} className="inline mr-1" />All
+                                                    <Users size={11} className="inline mr-1" />All
                                                 </button>
                                                 {chatDmPartner && (
                                                     <button
                                                         onClick={() => setChatMode('dm')}
                                                         className={clsx(
-                                                            "text-[10px] font-bold px-2 py-1 rounded-lg transition-colors",
-                                                            chatMode === 'dm' ? "bg-indigo-500 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200"
+                                                            "text-[11px] font-semibold px-2.5 py-1 rounded-full transition-all",
+                                                            chatMode === 'dm' ? "lg-pill-active !border-indigo-400/60 text-indigo-600 dark:text-indigo-200" : "lg-pill text-slate-600 dark:text-slate-300"
                                                         )}
                                                     >
                                                         DM: {chatDmPartner}
@@ -6658,7 +6671,7 @@ export default function Home() {
                                         </div>
 
                                         {/* Input */}
-                                        <div className="p-3 border-t border-gray-100 dark:border-gray-800/50">
+                                        <div className="p-3.5 border-t border-slate-200/60 dark:border-white/10">
                                             {chatBlockInfo?.isBlocked && (
                                                 <div className="mb-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-700/70 dark:bg-amber-900/20 dark:text-amber-200">
                                                     <div className="flex items-start gap-2">
@@ -6686,8 +6699,8 @@ export default function Home() {
                                                 <button
                                                     onClick={sendChatMessage}
                                                     disabled={!chatInput.trim() || chatBlockInfo?.isBlocked || chatCooldown > 0}
-                                                    className={clsx("px-3 py-2 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
-                                                        chatCooldown > 0 ? "bg-orange-400 text-white" : "bg-blue-500 text-white hover:bg-blue-600"
+                                                    className={clsx("px-3.5 py-2 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+                                                        chatCooldown > 0 ? "lg-cta-amber text-amber-200" : "lg-cta-primary"
                                                     )}
                                                 >
                                                     {chatCooldown > 0 ? chatCooldown : <Send size={16} />}
@@ -7893,20 +7906,20 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
             interactive={!isMediumPerformance}
             blurPx={14}
             saturation={165}
-            tintClassName={isHiddenTest ? "bg-gray-900/15 dark:bg-gray-900/50" : "bg-white/45 dark:bg-white/[0.04]"}
-            disabledClassName="bg-white/95 dark:bg-gray-900/90"
+            tintClassName={isHiddenTest ? "bg-slate-900/18 dark:bg-slate-900/55" : "bg-white/46 dark:bg-white/[0.045]"}
+            disabledClassName="bg-white/95 dark:bg-slate-900/90"
             className={clsx(
-                "p-6 rounded-2xl shadow-[0_8px_28px_0_rgba(31,38,135,0.10)] hover:shadow-[0_14px_34px_0_rgba(31,38,135,0.18)] transition-all flex flex-col justify-between group self-start",
+                "p-5 rounded-[20px] shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12)] hover:shadow-[0_14px_34px_-6px_rgba(15,23,42,0.2)] transition-all flex flex-col justify-between group self-start",
                 isHiddenTest
                     ? "hidden-card-border"
-                    : "border border-white/45 dark:border-white/15"
+                    : "border border-white/50 dark:border-white/14"
             )}
             backdropContent={
                 !isLowPerformance ? (
                     <div
                         className={clsx(
-                            "absolute -top-12 -right-12 w-36 h-36 rounded-full blur-2xl opacity-70 pointer-events-none",
-                            isLocked ? "bg-amber-400/20" : isUnlocked ? "bg-emerald-400/20" : "bg-blue-400/15"
+                            "absolute -top-12 -right-12 w-36 h-36 rounded-full blur-2xl opacity-75 pointer-events-none",
+                            isLocked ? "bg-amber-400/22" : isUnlocked ? "bg-emerald-400/22" : "bg-sky-400/18"
                         )}
                     />
                 ) : null
@@ -7918,58 +7931,45 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
                     <Star size={48} fill="currentColor" stroke="#ffffff" strokeWidth={2} className="animate-pulse" />
                 </div>
             )}
-            <div className="flex absolute top-0 right-0 z-20 rounded-tr-2xl overflow-hidden">
+            <div className="flex items-center gap-1 absolute top-3 right-3 z-20">
                 {isNew && !isUpdated && (
-                    <div
-                        className={clsx(
-                            "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-200 text-xs px-2 py-1 font-bold flex items-center gap-1 shadow-sm border border-purple-200/60 dark:border-purple-700/40 z-10",
-                            (!hasProgress && !isLocked && !isUnlocked) ? "rounded-bl-lg" : ""
-                        )}
-                    >
-                         <Star size={12} strokeWidth={3} /> NEW
+                    <div className="bg-violet-400/18 dark:bg-violet-400/15 text-violet-700 dark:text-violet-200 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 border border-violet-400/35 backdrop-blur-md">
+                         <Star size={10} strokeWidth={2.5} /> NEW
                     </div>
                 )}
                 {isUpdated && (
-                    <div
-                        className={clsx(
-                            "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200 text-xs px-2 py-1 font-bold flex items-center gap-1 shadow-sm border border-emerald-200/60 dark:border-emerald-700/40 z-10",
-                            (!hasProgress && !isLocked && !isUnlocked && !isNew) ? "rounded-bl-lg" : ""
-                        )}
-                    >
-                        <RefreshCcw size={12} strokeWidth={3} /> UPDATED
+                    <div className="bg-emerald-400/18 dark:bg-emerald-400/15 text-emerald-700 dark:text-emerald-200 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 border border-emerald-400/35 backdrop-blur-md">
+                        <RefreshCcw size={10} strokeWidth={2.5} /> UPDATED
                     </div>
                 )}
                 {hasProgress && !isLocked && (
-                    <div className={clsx("bg-orange-100 text-orange-700 text-xs px-2 py-1 font-medium flex items-center gap-1", isUpdated ? "" : "rounded-bl-lg")}>
-                        <Save size={12} /> Resumable
+                    <div className="bg-orange-400/18 dark:bg-orange-400/15 text-orange-700 dark:text-orange-200 text-[10px] px-2 py-0.5 rounded-full font-semibold flex items-center gap-1 border border-orange-400/35 backdrop-blur-md">
+                        <Save size={10} /> Resumable
                     </div>
                 )}
                 {isLocked && (
-                    <div className={clsx("bg-amber-100/80 dark:bg-amber-900/25 text-[#b8860b] dark:text-[#ffd700] text-xs px-2 py-1 font-bold flex items-center gap-1 border border-amber-200/60 dark:border-amber-700/40", isUpdated ? "" : "rounded-bl-lg")}>
-                        <Lock size={12} /> PREMIUM
+                    <div className="bg-amber-400/18 dark:bg-amber-400/15 text-amber-700 dark:text-amber-300 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 border border-amber-400/40 backdrop-blur-md">
+                        <Lock size={10} /> PREMIUM
                     </div>
                 )}
                 {isUnlocked && (
-                    <div className={clsx("bg-green-100 text-green-700 text-xs px-2 py-1 font-bold flex items-center gap-1", isUpdated ? "" : "rounded-bl-lg")}>
-                        <div className="relative">
-                            <LockOpen size={12} className="text-green-700" />
-                        </div>
-                        UNLOCKED
+                    <div className="bg-emerald-400/18 dark:bg-emerald-400/15 text-emerald-700 dark:text-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 border border-emerald-400/40 backdrop-blur-md">
+                        <LockOpen size={10} /> UNLOCKED
                     </div>
                 )}
             </div>
             <div className="relative z-10">
-                <div className="flex justify-between items-start mb-3 mt-1">
-                    <span className={clsx("px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide", badgeColor)}>
+                <div className="flex justify-between items-center mb-3">
+                    <span className={clsx("inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide backdrop-blur-md", badgeColor)}>
+                        <span className={clsx("w-1.5 h-1.5 rounded-full", badge === 'Community' ? "bg-emerald-500 dark:bg-emerald-400" : "bg-sky-500 dark:bg-sky-400")} />
                         {badge}
                     </span>
                     <div className="flex gap-2">
                         {languages.length > 1 && (
                             <div
-                                className="relative bg-black/5 dark:bg-white/[0.08] border border-white/40 dark:border-white/10 backdrop-blur-md p-1 rounded-full flex cursor-pointer select-none h-8 w-24 shadow-inner"
+                                className="relative bg-black/5 dark:bg-white/[0.08] border border-white/40 dark:border-white/12 backdrop-blur-md p-0.5 rounded-full flex cursor-pointer select-none h-7 min-w-[84px] shadow-inner"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    // Toggle between first 2 languages for simplicity if clickable
                                     const currentIndex = languages.indexOf(selectedLang);
                                     const nextIndex = (currentIndex + 1) % languages.length;
                                     setSelectedLang(languages[nextIndex]);
@@ -7977,10 +7977,10 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
                             >
                                 {/* Calculated Active Background */}
                                 <div
-                                    className="absolute top-1 bottom-1 bg-white/90 dark:bg-white/20 rounded-full shadow-sm transition-all duration-300 ease-out z-0"
+                                    className="absolute top-0.5 bottom-0.5 bg-white/90 dark:bg-white/20 rounded-full shadow-sm transition-all duration-300 ease-out z-0"
                                     style={{
-                                        width: `calc(${100 / languages.length}% - 8px)`,
-                                        left: `calc(${(languages.indexOf(selectedLang) * (100 / languages.length))}% + 4px)`
+                                        width: `calc(${100 / languages.length}% - 4px)`,
+                                        left: `calc(${(languages.indexOf(selectedLang) * (100 / languages.length))}% + 2px)`
                                     }}
                                 />
                                 {languages.map(lang => (
@@ -7988,8 +7988,8 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
                                         key={lang}
                                         onClick={(e) => { e.stopPropagation(); setSelectedLang(lang); }}
                                         className={clsx(
-                                            "flex-1 z-10 flex items-center justify-center text-[10px] font-extrabold uppercase transition-colors rounded-full",
-                                            selectedLang === lang ? "text-blue-600 dark:text-blue-400 scale-110" : "text-gray-400 dark:text-gray-300 hover:text-gray-600 dark:hover:text-gray-100"
+                                            "flex-1 z-10 px-2 flex items-center justify-center text-[10px] font-bold uppercase transition-colors rounded-full",
+                                            selectedLang === lang ? "text-sky-600 dark:text-sky-300" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                                         )}
                                     >
                                         {lang}
@@ -7997,16 +7997,15 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
                                 ))}
                             </div>
                         )}
-                        {/* JSON label removed (cleaner card UI) */}
                     </div>
                 </div>
-                <h3 className="font-bold text-lg text-gray-800 dark:text-gray-200 mb-1 group-hover:text-blue-600 transition-colors">
+                <h3 className="font-semibold text-[17px] tracking-tight text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
                     {test.name}
                 </h3>
-                <div className="flex justify-between items-center">
-                    <p className="text-gray-500 text-sm">
-                        {questionCount} Questions
-                    </p>
+                <div className="flex justify-between items-center gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium lg-subpanel border text-slate-600 dark:text-slate-300">
+                        {questionCount} {questionCount === 1 ? 'Question' : 'Questions'}
+                    </span>
 
                     {/* Active Users Avatars */}
                     {currentTestUsers.length > 0 && (
@@ -8054,37 +8053,46 @@ function TestCard({ test, onStart, onDelete, onEdit, badge, badgeColor = "bg-blu
                     )}
                 </div>
             )}
-            <button
-                onClick={handleStart}
-                className={clsx(
-                    "relative z-10 mt-3 w-full py-2.5 rounded-xl font-medium transition-all flex items-center justify-center gap-2",
-                    isLocked
-                        ? "backdrop-blur-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-900 dark:text-amber-200 shadow-sm"
-                        : (isUnlocked
-                            ? "backdrop-blur-md bg-emerald-600/85 hover:bg-emerald-500/90 border border-emerald-300/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_rgba(16,185,129,0.28)] transform hover:-translate-y-0.5"
-                            : (hasProgress
-                                ? "backdrop-blur-md bg-orange-500/15 hover:bg-orange-500/25 border border-orange-400/50 text-orange-700 dark:text-orange-300"
-                                : "lg-pill text-gray-700 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-300"
+            <div className="relative z-10 mt-4 flex items-center gap-2">
+                <button
+                    onClick={handleStart}
+                    className={clsx(
+                        "flex-1 py-2.5 px-4 rounded-[14px] text-sm font-semibold transition-all flex items-center justify-center gap-2",
+                        isLocked
+                            ? "lg-cta-amber text-amber-800 dark:text-amber-200"
+                            : (isUnlocked
+                                ? "lg-cta-emerald"
+                                : (hasProgress
+                                    ? "backdrop-blur-md bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/50 text-orange-700 dark:text-orange-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                                    : "lg-cta-primary"
+                                )
                             )
-                        )
-                )}
-            >
-                {isLocked ? <Lock size={18} /> : <Play size={18} className={isUnlocked ? "fill-white" : ""} />}
-                {isLocked ? "Unlock Access" : (hasProgress ? "Resume Attempt" : (isUnlocked ? "Start Premium Attempt" : "Start Attempt"))}
-            </button>
+                    )}
+                >
+                    {isLocked ? <Lock size={16} /> : <Play size={15} className="fill-current" />}
+                    {isLocked ? "Unlock Access" : (hasProgress ? "Resume" : (isUnlocked ? "Start Premium" : "Start Attempt"))}
+                </button>
 
-            {/* Comments toggle */}
-            <button
-                onClick={(e) => { e.stopPropagation(); setShowCardComments(!showCardComments); }}
-                className="relative z-10 mt-2 w-full py-2 rounded-xl lg-pill text-gray-600 dark:text-gray-300 font-medium transition-all flex items-center justify-center gap-2 text-sm"
-            >
-                <MessageCircle size={16} />
-                {showCardComments ? "Hide Comments" : "Comments"}
-                {showCardComments ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                {cardCommentCount > 0 && (
-                    <span className="bg-blue-500/20 text-blue-700 dark:text-blue-300 text-xs px-1.5 py-0.5 rounded-full">{cardCommentCount}</span>
-                )}
-            </button>
+                {/* Compact Comments toggle */}
+                <button
+                    onClick={(e) => { e.stopPropagation(); setShowCardComments(!showCardComments); }}
+                    title={showCardComments ? "Hide Comments" : "Comments"}
+                    className={clsx(
+                        "py-2.5 px-3 rounded-[14px] font-medium transition-all flex items-center justify-center gap-1.5 text-xs shrink-0",
+                        showCardComments
+                            ? "lg-pill-active text-sky-700 dark:text-sky-200"
+                            : "lg-pill text-slate-600 dark:text-slate-300"
+                    )}
+                >
+                    <MessageCircle size={15} />
+                    {cardCommentCount > 0 ? (
+                        <span className="font-mono font-semibold text-[11px]">{cardCommentCount}</span>
+                    ) : (
+                        <span className="hidden sm:inline">Comments</span>
+                    )}
+                    {showCardComments ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                </button>
+            </div>
 
             {/* Comments section */}
             {showCardComments && (

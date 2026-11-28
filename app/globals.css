@@ -455,17 +455,48 @@ body {
 
 @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 50% { transform: translateY(-15px) scale(1.2); opacity: 0.8; } 100% { transform: translateY(-30px) scale(1); opacity: 0; } }
 
+@layer base {
+  body {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    color: var(--foreground);
+    background: var(--background);
+  }
+  code, pre, .font-mono {
+    font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  }
+}
+
+.aurora-canvas {
+  background-color: #eef3f9;
+  background-image:
+    radial-gradient(at 14% 8%, rgba(56, 189, 248, 0.24) 0px, transparent 52%),
+    radial-gradient(at 86% 12%, rgba(99, 102, 241, 0.20) 0px, transparent 50%),
+    radial-gradient(at 52% 90%, rgba(16, 185, 129, 0.22) 0px, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .aurora-canvas {
+  background-color: #050814;
+  background-image:
+    radial-gradient(at 12% 10%, rgba(16, 185, 129, 0.16) 0px, transparent 50%),
+    radial-gradient(at 88% 14%, rgba(56, 189, 248, 0.18) 0px, transparent 48%),
+    radial-gradient(at 52% 88%, rgba(99, 102, 241, 0.18) 0px, transparent 56%),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
 @layer components {
   .lg-pill {
     background-color: rgba(255, 255, 255, var(--lg-pill-light-a, 0.52));
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.58);
     backdrop-filter: blur(12px) saturate(160%);
     -webkit-backdrop-filter: blur(12px) saturate(160%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 16px rgba(31, 38, 135, 0.08);
   }
   .lg-pill:hover {
     background-color: rgba(255, 255, 255, var(--lg-pill-hover-light-a, 0.72));
-    border-color: rgba(255, 255, 255, 0.75);
+    border-color: rgba(255, 255, 255, 0.78);
   }
   .dark .lg-pill {
     background-color: rgba(30, 41, 59, var(--lg-pill-dark-a, 0.36));
@@ -478,16 +509,75 @@ body {
   }
 
   .lg-pill-active {
-    background-color: rgba(59, 130, 246, 0.14);
+    background-color: rgba(59, 130, 246, 0.15);
     border: 1px solid rgba(59, 130, 246, 0.65);
     backdrop-filter: blur(12px) saturate(165%);
     -webkit-backdrop-filter: blur(12px) saturate(165%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 18px rgba(59, 130, 246, 0.22);
   }
   .dark .lg-pill-active {
-    background-color: rgba(59, 130, 246, 0.2);
+    background-color: rgba(56, 189, 248, 0.18);
     border-color: rgba(96, 165, 250, 0.55);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 20px rgba(59, 130, 246, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px rgba(56, 189, 248, 0.22);
+  }
+
+  .lg-cta-primary {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(14, 165, 233, 0.82) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.52);
+    color: #ffffff;
+    backdrop-filter: blur(14px) saturate(175%);
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 22px -6px rgba(37, 99, 235, 0.45);
+  }
+  .lg-cta-primary:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.94) 0%, rgba(56, 189, 248, 0.9) 100%);
+    border-color: rgba(191, 219, 254, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 10px 26px -5px rgba(56, 189, 248, 0.52);
+  }
+  .dark .lg-cta-primary {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.48) 0%, rgba(14, 165, 233, 0.36) 100%);
+    border-color: rgba(96, 165, 250, 0.42);
+    color: #f0f9ff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 24px -6px rgba(14, 165, 233, 0.32);
+  }
+  .dark .lg-cta-primary:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.62) 0%, rgba(56, 189, 248, 0.48) 100%);
+    border-color: rgba(125, 211, 252, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 10px 28px -5px rgba(56, 189, 248, 0.44);
+  }
+
+  .lg-cta-emerald {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.86) 0%, rgba(20, 184, 166, 0.8) 100%);
+    border: 1px solid rgba(110, 231, 183, 0.52);
+    color: #ffffff;
+    backdrop-filter: blur(14px) saturate(175%);
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 22px -6px rgba(16, 185, 129, 0.42);
+  }
+  .lg-cta-emerald:hover {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.94) 0%, rgba(45, 212, 191, 0.88) 100%);
+  }
+  .dark .lg-cta-emerald {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.42) 0%, rgba(20, 184, 166, 0.32) 100%);
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #ecfdf5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px -6px rgba(16, 185, 129, 0.28);
+  }
+  .dark .lg-cta-emerald:hover {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.56) 0%, rgba(20, 184, 166, 0.44) 100%);
+    border-color: rgba(110, 231, 183, 0.62);
+  }
+
+  .lg-cta-amber {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(234, 179, 8, 0.16) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.48);
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px -6px rgba(245, 158, 11, 0.26);
+  }
+  .lg-cta-amber:hover {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.32) 0%, rgba(234, 179, 8, 0.24) 100%);
+    border-color: rgba(252, 211, 77, 0.65);
   }
 
   .lg-input {
@@ -526,11 +616,11 @@ body {
 
   .lg-subpanel {
     background-color: rgba(255, 255, 255, var(--lg-subpanel-light-a, 0.48));
-    border-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.48);
   }
   .dark .lg-subpanel {
     background-color: rgba(30, 41, 59, var(--lg-subpanel-dark-a, 0.28));
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.11);
   }
 
   .perf-low {
@@ -548,6 +638,9 @@ body {
 
   .perf-low .lg-pill,
   .perf-low .lg-pill-active,
+  .perf-low .lg-cta-primary,
+  .perf-low .lg-cta-emerald,
+  .perf-low .lg-cta-amber,
   .perf-low .lg-input,
   .perf-low .lg-panel {
     backdrop-filter: none !important;

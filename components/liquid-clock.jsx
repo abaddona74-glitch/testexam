@@ -43,8 +43,8 @@ export const LiquidGlassClock = () => {
             blurPx={12}
             saturation={170}
             aberrationIntensity={2}
-            tintClassName="bg-white/30 dark:bg-black/30"
-            className="hidden lg:flex items-center justify-center p-3 rounded-2xl border border-white/25 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.28)] select-none"
+            tintClassName="bg-white/35 dark:bg-slate-900/35"
+            className="hidden lg:flex items-center justify-center px-3.5 py-2 rounded-2xl border border-white/35 dark:border-white/14 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.22)] select-none"
             backdropContent={
                 <>
                     <div className="absolute -top-10 -left-10 w-24 h-24 bg-blue-500/35 rounded-full blur-2xl animate-blob" />
