@@ -11,6 +11,11 @@ const QUESTION_TYPES = [
   { id: 'text_input', label: 'Text Input (manual review)' },
 ];
 
+// Matching pairs are edited as { left, right } and saved as "left -> right",
+// the format the quiz player parses (see parseMatchingOption in app/page.tsx).
+const MATCHING_SEPARATOR = ' -> ';
+const emptyPair = () => ({ left: '', right: '' });
+
 function emptyQuestion() {
   return {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -56,7 +61,7 @@ export default function TestCreator({ folders, userId, isGodmode, onClose, onUpl
           updated.placeholder = '';
           updated.language = '';
         } else if (value === 'matching') {
-          updated.options = { A: '', B: '' };
+          updated.options = { A: emptyPair(), B: emptyPair() };
           updated.correct_answer = '';
         } else {
           updated.options = { A: '', B: '', C: '' };
@@ -75,12 +80,22 @@ export default function TestCreator({ folders, userId, isGodmode, onClose, onUpl
     }));
   };
 
+  const updatePair = (id, key, side: 'left' | 'right', value: string) => {
+    setQuestions(q => q.map(qi => {
+      if (qi.id !== id) return qi;
+      return { ...qi, options: { ...qi.options, [key]: { ...qi.options[key], [side]: value } } };
+    }));
+  };
+
   const addOption = (id) => {
     setQuestions(q => q.map(qi => {
       if (qi.id !== id) return qi;
       const keys = Object.keys(qi.options);
-      const nextKey = OPTION_KEYS[keys.length] || String.fromCharCode(65 + keys.length);
-      return { ...qi, options: { ...qi.options, [nextKey]: '' } };
+      // First unused letter: after deleting B from A,B,C the next one is B, not a second C.
+      const nextKey = OPTION_KEYS.find(k => !keys.includes(k));
+      if (!nextKey) return qi;
+      const blank = qi.type === 'matching' ? emptyPair() : '';
+      return { ...qi, options: { ...qi.options, [nextKey]: blank } };
     }));
   };
 
@@ -109,7 +124,15 @@ export default function TestCreator({ folders, userId, isGodmode, onClose, onUpl
     if (!testName.trim()) return 'Test name is required';
     for (const q of questions) {
       if (!q.question.trim()) return 'All questions must have text';
-      if (q.type !== 'text_input') {
+      if (q.type === 'matching') {
+        const pairKeys = Object.keys(q.options);
+        if (pairKeys.length < 2) return `Question "${q.question.slice(0, 30)}..." needs at least 2 pairs`;
+        for (const k of pairKeys) {
+          const { left = '', right = '' } = q.options[k] || {};
+          if (!left.trim() || !right.trim()) return `Pair ${k} needs both sides in: "${q.question.slice(0, 30)}..."`;
+          if (/->|→/.test(left) || /->|→/.test(right)) return `Pair ${k} must not contain "->" or "→" in: "${q.question.slice(0, 30)}..."`;
+        }
+      } else if (q.type !== 'text_input') {
         const optKeys = Object.keys(q.options);
         if (optKeys.length < 2) return `Question "${q.question.slice(0, 30)}..." needs at least 2 options`;
         for (const k of optKeys) {
@@ -129,13 +152,16 @@ export default function TestCreator({ folders, userId, isGodmode, onClose, onUpl
           if (q.placeholder) base.placeholder = q.placeholder;
           if (q.language) base.language = q.language;
           base.grading = 'manual';
+        } else if (q.type === 'matching') {
+          const keys = Object.keys(q.options);
+          base.options = Object.fromEntries(
+            keys.map(k => [k, `${q.options[k].left.trim()}${MATCHING_SEPARATOR}${q.options[k].right.trim()}`])
+          );
+          // Every pair is a slot the student must fill correctly.
+          base.correct_answer = keys.join(', ');
         } else {
           base.options = q.options;
-          if (q.type === 'multi_choice') {
-            base.correct_answer = q.correct_answer;
-          } else {
-            base.correct_answer = q.correct_answer;
-          }
+          base.correct_answer = q.correct_answer;
         }
         if (q.image_url?.trim()) base.image_url = q.image_url.trim();
         return base;
@@ -241,16 +267,26 @@ export default function TestCreator({ folders, userId, isGodmode, onClose, onUpl
         </div>
       ) : q.type === 'matching' ? (
         <div className="space-y-2">
-          <p className="text-xs text-gray-500">Add key-value pairs (left = key, right = value to match)</p>
-          {Object.entries(q.options).map(([key, val]) => (
+          <p className="text-xs text-gray-500">Add matching pairs. Students drag each right-side item onto its left-side match.</p>
+          {Object.entries(q.options).map(([key, val]: [string, any]) => (
             <div key={key} className="flex gap-2 items-center">
               <span className="text-xs font-bold w-6 text-gray-500">{key}</span>
               <input
                 type="text"
-                placeholder="Key (left side)"
-                value={val as string}
-                onChange={e => updateOption(q.id, key, e.target.value)}
-                className="flex-1 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800"
+                placeholder="Left side (e.g. img)"
+                aria-label={`Pair ${key} left side`}
+                value={val?.left ?? ''}
+                onChange={e => updatePair(q.id, key, 'left', e.target.value)}
+                className="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800"
+              />
+              <span className="text-gray-400 text-sm" aria-hidden="true">→</span>
+              <input
+                type="text"
+                placeholder="Right side (e.g. image)"
+                aria-label={`Pair ${key} right side`}
+                value={val?.right ?? ''}
+                onChange={e => updatePair(q.id, key, 'right', e.target.value)}
+                className="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800"
               />
               {Object.keys(q.options).length > 2 && (
                 <button type="button" onClick={() => removeOption(q.id, key)} className="text-red-400 hover:text-red-600">
