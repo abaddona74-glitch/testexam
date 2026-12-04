@@ -11,3 +11,7 @@ Conference_Paper.docx
 ~$nference_Paper.docx
 .vercel
 .env*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

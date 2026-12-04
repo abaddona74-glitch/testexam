@@ -1,11 +1,11 @@
 /**
- * Script to add ad blocker detection to app/page.js
+ * Script to add ad blocker detection to app/page.tsx
  * Inserts imports, state, useEffect, and render guard
  */
 const fs = require('fs');
 const path = require('path');
 
-const filePath = path.join(__dirname, '..', 'app', 'page.js');
+const filePath = path.join(__dirname, '..', 'app', 'page.tsx');
 let content = fs.readFileSync(filePath, 'utf8');
 
 // 1. Add imports after LoadingScreen import line
@@ -108,5 +108,5 @@ if (!content.includes('Ad Blocker / Extension Check')) {
 }
 
 fs.writeFileSync(filePath, content, 'utf8');
-console.log('✅ All changes applied to page.js');
+console.log('✅ All changes applied to page.tsx');
 console.log(`   File size: ${content.length} chars`);
